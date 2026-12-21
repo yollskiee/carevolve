@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Carevolve demand explorer (Phase 10 redesign): a career's yearly share of IT job ads, 2015-2025 (observed, green),
+     and the 2027 projection with its likely range (violet, dotted). Explore it by moving the mouse or a finger across
+     the chart, or with the year slider under it (arrow keys). Drawn here as SVG; no outside files. ui.demand_explorer()
+     writes the data in place of the DATA marker below. -->
+<style>
+  :root { --ink: #102f29; --sub: #49635a; --grid: #e3ebe4; --base: #c9d8cd; --obs: #09875a; --proj: #6554a4; --rule: #8da096;
+    --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, -apple-system, sans-serif; --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: transparent; color: var(--ink); font: 14px/1.4 var(--sans); overflow: hidden; }
+  .wrap { display: flex; flex-direction: column; height: 100%; gap: 6px; padding: 2px 2px 3px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; color: var(--sub); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 22px; border-top: 2px solid var(--obs); display: inline-block; }
+  .sw.p { border-top: 2.5px dotted var(--proj); }
+  .plot { flex: 1; min-height: 110px; position: relative; touch-action: pan-y; cursor: crosshair; -webkit-tap-highlight-color: transparent; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  svg text { font-family: var(--sans); }
+  .tip { position: absolute; transform: translate(-50%, -100%); background: #fff; border: 1px solid #c9d8cd; border-radius: 8px; padding: 2px 7px;
+    font-size: 12.5px; font-weight: 650; white-space: nowrap; pointer-events: none; box-shadow: 0 6px 16px -10px rgba(16, 47, 41, .5); font-variant-numeric: tabular-nums; }
+  .readout { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; min-height: 42px; padding: 6px 10px; border-radius: 12px; background: #f2f7f1; }
+  .readout b { font: 500 1.2rem/1.1 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .readout span.v { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .kind { font-size: 11px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; }
+  .kind.o { background: #dff0e5; color: #0f513a; }
+  .kind.p { background: #ece9f7; color: #47397f; }
+  .slider { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--sub); }
+  .slider input { flex: 1; min-width: 0; min-height: 30px; accent-color: #087356; margin: 0; }
+  .slider output { min-width: 3.2em; text-align: right; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+  /* read by screen readers, not shown; the table sits in a 1px box (a table itself would grow to its rows and make the
+     frame scroll) */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :focus-visible { outline: 3px solid #2f8267; outline-offset: 2px; }
+  @media (max-width: 420px) { .legend { font-size: 11.5px; } .readout b { font-size: 1.05rem; } }
+</style>
+</head>
+<body>
+<div class="wrap" data-cv="demand-explorer">
+  <div class="legend" aria-hidden="true">
+    <span><i class="sw"></i>Observed share of IT job ads</span>
+    <span><i class="sw p"></i>2027 projection with 80% range</span>
+  </div>
+  <div class="plot" id="plot"><svg id="svg" role="img" aria-labelledby="summary"></svg><div class="tip" id="tip" hidden></div></div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <label class="slider" for="year"><span>Explore a year</span><input id="year" type="range" min="0" max="1" step="1" value="0"><output id="yl" for="year"></output></label>
+  <p class="sr" id="summary"></p>
+  <div class="sr"><table id="table"><caption>Share of IT job ads by year</caption><thead><tr><th>Year</th><th>Share of IT job ads</th></tr></thead><tbody></tbody></table></div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const DATA = /*DATA*/null;
+  if (!DATA) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const obsColour = DATA.observed || '#09875a', projColour = DATA.projected || '#6554a4';
+  const range = DATA.range || '80%', method = DATA.method || 'Theta';
+  const obs = DATA.series.observed.map(([year, value]) => ({ year, value, kind: 'o' }));
+  const proj = DATA.series.projection;
+  const points = obs.concat(proj ? [{ year: proj.year, value: proj.value, low: proj.low, high: proj.high, kind: 'p' }] : []);
+  const fmt = v => (Math.round(v * 10) / 10).toFixed(1) + '%';
+  const last = obs[obs.length - 1];
+  let focus = obs.length - 1, geom = null;
+
+  // words for screen readers and the table view
+  $('summary').textContent = `${DATA.career}: share of IT job ads by year, ${fmt(obs[0].value)} in ${obs[0].year} and ${fmt(last.value)} in ${last.year}` +
+    (proj ? `; ${proj.year} projection about ${fmt(proj.value)} (likely ${fmt(proj.low)} to ${fmt(proj.high)}).` : '.');
+  $('table').tBodies[0].innerHTML = points.map(p => `<tr><td>${p.year}</td><td>${p.kind === 'p' ? 'about ' + fmt(p.value) +
+    ' (projection; likely ' + fmt(p.low) + ' to ' + fmt(p.high) + ')' : fmt(p.value)}</td></tr>`).join('');
+  const slider = $('year');
+  slider.max = String(points.length - 1);
+  slider.setAttribute('aria-label', `Year to explore on the ${DATA.career} chart`);
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function niceMax(v) {
+    const step = [0.5, 1, 2, 2.5, 5, 10, 20, 25, 50].find(s => v / s <= 4) || 100;
+    return { top: Math.max(step, Math.ceil(v / step) * step), step };
+  }
+
+  function draw() {
+    const box = $('plot').getBoundingClientRect();
+    const W = Math.max(220, box.width), H = Math.max(110, box.height);
+    const narrow = W < 420;
+    const m = { l: 40, r: proj ? (narrow ? 60 : 92) : 18, t: 22, b: 24 };
+    const svg = $('svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = '';
+    const maxV = Math.max(...obs.map(p => p.value), proj ? proj.high : 0) * 1.08 || 1;
+    const { top, step } = niceMax(maxV);
+    const x0 = obs[0].year - 0.4, x1 = (proj ? proj.year : last.year) + 0.4;
+    const X = y => m.l + (y - x0) / (x1 - x0) * (W - m.l - m.r);
+    const Y = v => H - m.b - v / top * (H - m.t - m.b);
+    geom = { X, Y };
+
+    // grid and axes (recessive)
+    const g = el('g', {}, svg);
+    for (let v = 0; v <= top + 1e-9; v += step) {
+      el('line', { x1: m.l, x2: W - m.r + (proj ? 24 : 0), y1: Y(v), y2: Y(v), stroke: v === 0 ? 'var(--base)' : 'var(--grid)', 'stroke-width': 1 }, g);
+      const t = el('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11.5, fill: 'var(--sub)' }, g);
+      t.textContent = (step < 1 ? v.toFixed(1) : Math.round(v)) + '%';
+    }
+    const every = narrow ? 4 : 2;
+    for (let y = obs[0].year; y <= (proj ? proj.year : last.year); y++) {
+      if ((y - obs[0].year) % every !== 0 && !(proj && y === proj.year)) continue;
+      if (proj && y === proj.year - 1) continue;
+      const t = el('text', { x: X(y), y: H - 6, 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--sub)' }, g);
+      t.textContent = y;
+    }
+
+    // projected zone, shaded lightly so observed and projected years read apart
+    if (proj) {
+      const zx = X(last.year + 0.5);
+      el('rect', { x: zx, y: m.t - 14, width: X(proj.year) - zx + 26, height: H - m.b - m.t + 14, fill: projColour, opacity: 0.05, rx: 8 }, svg);
+    }
+
+    // observed: soft area and a 2px line
+    const path = obs.map((p, i) => `${i ? 'L' : 'M'}${X(p.year).toFixed(1)},${Y(p.value).toFixed(1)}`).join('');
+    const defs = el('defs', {}, svg);
+    const grad = el('linearGradient', { id: 'fill', x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
+    el('stop', { offset: '0%', 'stop-color': obsColour, 'stop-opacity': 0.18 }, grad);
+    el('stop', { offset: '100%', 'stop-color': obsColour, 'stop-opacity': 0.01 }, grad);
+    el('path', { d: `${path}L${X(last.year).toFixed(1)},${Y(0)}L${X(obs[0].year).toFixed(1)},${Y(0)}Z`, fill: 'url(#fill)' }, svg);
+    el('path', { d: path, fill: 'none', stroke: obsColour, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+
+    // projection: dotted link, likely range with caps, open end dot and a text label
+    if (proj) {
+      const px = X(proj.year);
+      el('path', { d: `M${X(last.year)},${Y(last.value)}L${px},${Y(proj.value)}`, fill: 'none', stroke: projColour, 'stroke-width': 2.5,
+        'stroke-dasharray': '0.1 5', 'stroke-linecap': 'round' }, svg);
+      el('line', { x1: px, x2: px, y1: Y(proj.low), y2: Y(proj.high), stroke: projColour, 'stroke-width': 2, opacity: 0.55, 'stroke-linecap': 'round' }, svg);
+      for (const v of [proj.low, proj.high]) el('line', { x1: px - 6, x2: px + 6, y1: Y(v), y2: Y(v), stroke: projColour, 'stroke-width': 2, opacity: 0.55 }, svg);
+      el('circle', { cx: px, cy: Y(proj.value), r: 5, fill: '#fff', stroke: projColour, 'stroke-width': 2.5 }, svg);
+      const lab = el('text', { x: px + 11, y: Y(proj.value) + 4, 'font-size': 11.5, fill: 'var(--sub)', 'font-weight': 650 }, svg);
+      lab.textContent = narrow ? 'Projected' : 'Projection 2027';
+    }
+    el('circle', { cx: X(last.year), cy: Y(last.value), r: 4.5, fill: obsColour, stroke: '#fff', 'stroke-width': 2 }, svg);
+
+    // focus layer (crosshair and marker), redrawn on every move
+    el('g', { id: 'focus' }, svg);
+    show(focus, false);
+  }
+
+  function show(i, announce) {
+    focus = Math.max(0, Math.min(points.length - 1, i));
+    const p = points[focus];
+    slider.value = String(focus);
+    $('yl').textContent = p.year;
+    const words = p.kind === 'p'
+      ? `${p.year}, projection: about ${fmt(p.value)} of IT job ads, likely between ${fmt(p.low)} and ${fmt(p.high)}`
+      : `${p.year}, observed: ${fmt(p.value)} of IT job ads`;
+    slider.setAttribute('aria-valuetext', words);
+    $('readout').innerHTML = p.kind === 'p'
+      ? `<span class="kind p">Projected</span><b>${p.year}</b><span class="v">about ${fmt(p.value)} of IT job ads · likely range ${fmt(p.low)} to ${fmt(p.high)} (${range} range, ${method})</span>`
+      : `<span class="kind o">Observed</span><b>${p.year}</b><span class="v">${fmt(p.value)} of IT job ads in Luxembourg</span>`;
+    if (!geom) return;
+    const f = $('focus');
+    f.innerHTML = '';
+    const cx = geom.X(p.year), cy = geom.Y(p.value);
+    el('line', { x1: cx, x2: cx, y1: geom.Y(0), y2: 14, stroke: 'var(--rule)', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, f);
+    const colour = p.kind === 'p' ? projColour : obsColour;
+    el('circle', { cx, cy, r: 9, fill: colour, opacity: 0.16 }, f);
+    el('circle', { cx, cy, r: 5, fill: p.kind === 'p' ? '#fff' : colour, stroke: p.kind === 'p' ? colour : '#fff', 'stroke-width': 2.5 }, f);
+    const tip = $('tip');
+    tip.hidden = false;
+    tip.textContent = (p.kind === 'p' ? '≈ ' : '') + fmt(p.value);
+    const W = $('plot').clientWidth;
+    tip.style.left = Math.max(28, Math.min(W - 28, cx)) + 'px';
+    tip.style.top = Math.max(18, cy - 12) + 'px';
+  }
+
+  function nearest(clientX) {
+    const r = $('plot').getBoundingClientRect(), x = clientX - r.left;
+    let best = 0, dist = Infinity;
+    points.forEach((p, i) => { const d = Math.abs(geom.X(p.year) - x); if (d < dist) { dist = d; best = i; } });
+    return best;
+  }
+  const plot = $('plot');
+  plot.addEventListener('pointermove', e => { if (geom) show(nearest(e.clientX)); });
+  plot.addEventListener('pointerdown', e => { if (geom) show(nearest(e.clientX)); });
+  slider.addEventListener('input', () => show(Number(slider.value)));
+  if ('ResizeObserver' in window) new ResizeObserver(() => draw()).observe(plot); else window.addEventListener('resize', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

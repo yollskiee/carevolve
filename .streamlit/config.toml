@@ -1,0 +1,37 @@
+# Streamlit settings for the Carevolve prototype (read when the app is started from the project folder).
+
+[server]
+address = "localhost"        # the app runs on this computer only
+enableStaticServing = true   # serves the artwork in app/static/ (logo, hologram, glass illustrations) from this computer
+maxUploadSize = 10           # MB; the only upload is the optional resume on My skills (src/resume.py MAX_BYTES)
+
+[browser]
+gatherUsageStats = false     # send no usage statistics to Streamlit
+
+[client]
+toolbarMode = "minimal"      # hide developer options from students
+
+[theme]
+base = "light"
+primaryColor = "#087356"              # emerald: primary actions, selected skills, progress
+backgroundColor = "#FAFBF8"           # off-white working areas
+secondaryBackgroundColor = "#E3F1E7"  # soft mint
+textColor = "#102F29"
+borderColor = "#CFDFD4"
+linkColor = "#087356"
+baseRadius = "0.75rem"
+buttonRadius = "0.65rem"
+# System fonts only, so nothing is downloaded: Avenir Next (macOS) or Segoe UI (Windows), and a serif for headings.
+font = "Avenir Next, Segoe UI, Helvetica Neue, sans-serif"
+headingFont = "Iowan Old Style, Palatino Linotype, Georgia, serif"
+# Message boxes and labels in the same palette: "blue" (st.info, the "In demand and steady" label) is a deep pine,
+# green is the emerald, violet is kept for the 2027 projections. Orange and grey keep Streamlit's own colours.
+blueColor = "#0C483B"
+blueBackgroundColor = "#E8F0EA"
+blueTextColor = "#0C483B"
+greenColor = "#087356"
+greenBackgroundColor = "#E3F1E7"
+greenTextColor = "#08694F"
+violetColor = "#6554A4"
+violetBackgroundColor = "#EFECF7"
+violetTextColor = "#5A4A97"

@@ -1,0 +1,24 @@
+Aina Sofea  (fictional sample resume for testing Carevolve)
+aina.sample@example.com | +60 12-000 0000 | github.com/aina-sample
+PROFILE
+Final-year data science student. Interested in learning Docker and cloud computing.
+EDUCATION
+Bachelor of Science (Hons) Data Science, Universiti Contoh (fictional), 2023-2027. CGPA 3.62
+Relevant coursework: Statistics, Machine Learning, Database Systems, Data Mining
+SKILLS
+Programming: Python, R, SQL
+Tools: Power BI, Excel, Git
+Soft skills: Teamwork, Communication, Time management
+PROJECTS
+Student dropout dashboard - Built a dashboard using SQL and Power BI to track attendance.
+Course recommender - Cleaned survey data in Python (pandas) and trained a machine learning model.
+EXPERIENCE
+Data Intern, Contoh Analytics Sdn Bhd (fictional), 2025
+• Analysed sales data in Excel and presented the findings to the team.
+• I excel at explaining numbers to colleagues outside IT.
+LANGUAGES
+English (fluent), Malay (native)
+INTERESTS
+Photography, deep learning
+REFERENCES
+Dr. Contoh Referee, Universiti Contoh, +60 3-0000 0000

@@ -1,0 +1,159 @@
+{
+  "about": "Learning suggestions shown under 'Why this skill' on My skill gaps, in the learning plan and in the career report (master prompt improvement 6, 15 Dec 2026). They are curated for the app by hand and are NOT results of the models. Keys are skill IDs from the job data (the 'skill' column of the role model's features). Each skill has one beginner activity; 'link' is given only when its address and content were checked by hand on the date in 'checked' (status 200 and a page title that matches); otherwise the activity alone is shown. The app never fetches these links: a student's browser opens one only when the student clicks it. To edit: change the text, add a skill ID, or remove a link that stops working, then run tests/test_learning.py.",
+  "fallback": "Read five recent {career} job ads that mention {skill}. Note what they expect you to do with it, then try one of those tasks in a small project.",
+  "skills": {
+    "SQL": {
+      "activity": "Load a small sample database and write five queries that answer real questions, such as the five best-selling products. Use SELECT, WHERE, GROUP BY and JOIN.",
+      "link": {"title": "SQLBolt: interactive SQL lessons", "url": "https://sqlbolt.com/", "checked": "2026-12-15"}
+    },
+    "Python (computer programming)": {
+      "activity": "Write a short script that reads a CSV file of monthly sales and prints the total, the best month and the average.",
+      "link": {"title": "The Python Tutorial (python.org)", "url": "https://docs.python.org/3/tutorial/", "checked": "2026-12-15"}
+    },
+    "use spreadsheets software": {
+      "activity": "Build a monthly budget sheet with SUM, AVERAGE and IF formulas, then add one chart that shows spending by category.",
+      "link": {"title": "Excel: Foundations (LearnFree, free course)", "url": "https://www.learnfree.org/series/excel-foundations", "checked": "2026-12-15"}
+    },
+    "statistics": {
+      "activity": "Compare the mean and median of monthly sales. Explain which one better represents a typical month.",
+      "link": {"title": "OpenIntro Statistics (free textbook)", "url": "https://www.openintro.org/book/os/", "checked": "2026-12-15"}
+    },
+    "tools for software configuration management": {
+      "activity": "Put one of your class projects under version control: make small commits with clear messages, create a branch and merge it back.",
+      "link": {"title": "Pro Git (free book, git-scm.com)", "url": "https://git-scm.com/book/en/v2", "checked": "2026-12-15"}
+    },
+    "use markup languages": {
+      "activity": "Write a one-page personal profile in plain HTML with headings, a list, a link and an image, then check it with an HTML validator.",
+      "link": {"title": "Structuring content with HTML (MDN)", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content", "checked": "2026-12-15"}
+    },
+    "JavaScript": {
+      "activity": "Add a button to a web page that shows or hides a section, then a small form that checks what is typed before it is sent.",
+      "link": {"title": "Dynamic scripting with JavaScript (MDN)", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting", "checked": "2026-12-15"}
+    },
+    "Java (computer programming)": {
+      "activity": "Write a small console program, such as a library loan tracker, with two classes and a list, and add one unit test.",
+      "link": {"title": "Learn Java (dev.java)", "url": "https://dev.java/learn/", "checked": "2026-12-15"}
+    },
+    "operating systems": {
+      "activity": "In a Linux terminal or a virtual machine, move between folders, create and edit files, change file permissions and look at the running processes.",
+      "link": {"title": "The Linux command line for beginners (Ubuntu)", "url": "https://ubuntu.com/tutorials/command-line-for-beginners", "checked": "2026-12-15"}
+    },
+    "machine learning": {
+      "activity": "Train a simple model on a small public dataset, keep part of the data aside for testing, and report how often it is right on that part.",
+      "link": {"title": "Machine Learning Crash Course (Google for Developers)", "url": "https://developers.google.com/machine-learning/crash-course", "checked": "2026-12-15"}
+    },
+    "R": {
+      "activity": "Load a CSV file in R, make a summary table and one chart, and write two sentences on what the chart shows.",
+      "link": {"title": "R for Data Science, 2nd edition (free book)", "url": "https://r4ds.hadley.nz/", "checked": "2026-12-15"}
+    },
+    "PostgreSQL": {
+      "activity": "Create two related tables with a primary key and a foreign key, add a few sample rows and query them with a JOIN.",
+      "link": {"title": "PostgreSQL tutorial (official documentation)", "url": "https://www.postgresql.org/docs/current/tutorial.html", "checked": "2026-12-15"}
+    },
+    "Agile project management": {
+      "activity": "Run a one-week sprint on a small personal project: write a backlog of user stories, pick three, and hold a short review at the end.",
+      "link": {"title": "The Scrum Guide", "url": "https://scrumguides.org/scrum-guide.html", "checked": "2026-12-15"}
+    },
+    "ICT project management methodologies": {
+      "activity": "Plan the same small app twice, once step by step (waterfall) and once in two-week sprints (Scrum), and compare what is delivered when.",
+      "link": {"title": "The Scrum Guide", "url": "https://scrumguides.org/scrum-guide.html", "checked": "2026-12-15"}
+    },
+    "Ansible": {
+      "activity": "Write a short playbook that installs a web server on a local virtual machine. Run it twice and check that the second run changes nothing.",
+      "link": {"title": "Getting started with Ansible (official documentation)", "url": "https://docs.ansible.com/projects/ansible/latest/getting_started/index.html", "checked": "2026-12-15"}
+    },
+    "use microsoft office": {
+      "activity": "Write a one-page report with headings, a table and a chart from a spreadsheet, then present it in three slides.",
+      "link": {"title": "Word: Foundations (LearnFree, free course)", "url": "https://www.learnfree.org/series/word-foundations", "checked": "2026-12-15"}
+    },
+    "Angular": {
+      "activity": "Follow the official first-app tutorial, then add one page of your own that lists items from a small data file.",
+      "link": {"title": "Angular tutorials (angular.dev)", "url": "https://angular.dev/tutorials", "checked": "2026-12-15"}
+    },
+    "C#": {
+      "activity": "Write a small console app in C#, such as a to-do list saved to a file, using one class and a list.",
+      "link": {"title": "C# guide (Microsoft Learn)", "url": "https://learn.microsoft.com/en-us/dotnet/csharp/", "checked": "2026-12-15"}
+    },
+    "DevOps": {
+      "activity": "Make your project's tests run automatically each time you push a change, using a free continuous integration service, and fix one failing test."
+    },
+    "cyber security": {
+      "activity": "Check the security of your own laptop: updates, firewall, disk encryption and two-step sign-in. Write down what each one protects against."
+    },
+    "data models": {
+      "activity": "Draw an entity-relationship diagram for a small shop (customers, orders, products), then turn it into tables with keys."
+    },
+    "troubleshoot": {
+      "activity": "Pick a common fault, such as one computer with no internet, and write a step-by-step checklist that narrows down the cause."
+    },
+    "project management": {
+      "activity": "Plan a small project, such as a club event, with tasks, owners, deadlines and three risks, and track it for two weeks."
+    },
+    "English": {
+      "activity": "Write a 150-word summary of a technical article in English, then explain it aloud in two minutes."
+    },
+    "apply information security policies": {
+      "activity": "Read your university's IT acceptable-use policy. List five of its rules, why each exists and how you would check that it is followed."
+    },
+    "data protection": {
+      "activity": "Take a simple sign-up form and list the personal data it collects, why it is needed, how long to keep it and who may see it."
+    },
+    "GDPR": {
+      "activity": "Read the privacy notice of an app you use and list which personal data it collects and the reason it gives for each."
+    },
+    "administer ICT system": {
+      "activity": "Set up a virtual machine, create users with different rights, and schedule a daily backup that you restore once to check it."
+    },
+    "maintain internet protocol configuration": {
+      "activity": "On your own computer, find the IP address, subnet mask, gateway and DNS server (ipconfig or ip addr) and explain what each one does."
+    },
+    "manage quantitative data": {
+      "activity": "Clean a small messy dataset: fix the data types, remove duplicates, handle missing values, and record each step you took."
+    },
+    "data analytics": {
+      "activity": "Pick a public dataset, ask three questions about it, answer each with a table or chart, and write one sentence per answer."
+    },
+    "risk management": {
+      "activity": "Write a risk register for a student project: five risks, how likely and how serious each is, and one action for each."
+    },
+    "business intelligence": {
+      "activity": "Build a one-page dashboard from a public dataset in any free BI tool, with one headline number, one trend and one breakdown."
+    },
+    "cloud technologies": {
+      "activity": "Sketch how a small web app would run in the cloud (storage, a server or function, a database) and estimate its monthly cost with a provider's price calculator."
+    },
+    "MySQL": {
+      "activity": "Create a small database for a course register with two linked tables, then write queries that count students per course."
+    },
+    "communication": {
+      "activity": "Explain one of your projects to a friend outside IT in three minutes, then ask them to repeat the main point back to you."
+    },
+    "work in teams": {
+      "activity": "In your next group assignment, agree on roles and a weekly check-in, and write a short note at the end on what worked."
+    },
+    "cooperate with professionals": {
+      "activity": "Join one student or professional meetup (online is fine) and follow up with one person about their work."
+    },
+    "think creatively": {
+      "activity": "Take a common problem on campus and sketch three different app ideas for it in 20 minutes before you choose one."
+    },
+    "think innovately": {
+      "activity": "Pick a tool you use every day, list three things that slow you down, and design one small improvement for one of them."
+    },
+    "show professional responsibility": {
+      "activity": "For one week, keep a short log of your tasks and deadlines, and report your progress to your group on time."
+    },
+    "work independently": {
+      "activity": "Set yourself a small project with a deadline and finish it alone, noting where you got stuck and how you solved it."
+    },
+    "adapt to changing situations": {
+      "activity": "Ask a friend to change one requirement halfway through a small task, then replan the rest of the task in 15 minutes."
+    },
+    "lead others": {
+      "activity": "Lead one group meeting: share an agenda beforehand, keep to time, and send the agreed actions afterwards."
+    },
+    "customer service": {
+      "activity": "Answer three questions from classmates about a tool you know, then ask whether your answers helped and what was unclear."
+    }
+  }
+}

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select your skills</title>
+<!-- Carevolve skill studio (Phase 10 redesign; simplified on 12 Dec 2026): search, type and area filters and a grid of
+     skills. The skill mix and the progress to 6 skills are shown beside it, in "Your profile" (my_skills.py).
+     A Streamlit component with no build step and no outside files. It sends the student's whole skill list (with a
+     sequence number) back to Python, which keeps the one true list in st.session_state["skills"]. Toggling a skill only
+     changes that button, so the search text, keyboard focus and the page's scroll position stay where they were.
+     17 Dec 2026 (final improvement 4): the search hint is the long example only where it fits in the box as drawn
+     (measured, not guessed from the window), else "Search skills…", so it is never cut off on a phone. The Area box
+     may shrink below its longest option on narrow phones (min-width: 0), so it no longer sticks out at 360px. -->
+<style>
+  :root { --green: #087356; --deep: #0c483b; --mint: #e3f1e7; --ink: #102f29; --sub: #49635a; --line: #cfdfd4; --paper: #fafbf8;
+    --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, -apple-system, sans-serif; --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; color: var(--ink); font: 16px/1.45 var(--sans); }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid #2f8267; outline-offset: 2px; }
+  .studio { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 14px; }
+  .search { margin-top: 0; display: flex; align-items: center; gap: 10px; border: 1px solid #becfc3; border-radius: 12px; background: #fff; padding: 0 12px; }
+  .search:focus-within { outline: 2px solid #337e5b; outline-offset: 1px; }
+  .search svg { width: 20px; height: 20px; stroke: var(--sub); fill: none; stroke-width: 1.7; flex: none; }
+  .search input { width: 100%; min-width: 0; min-height: 48px; border: 0; background: transparent; outline: none; font-size: 1rem; }
+  .search input:focus-visible { outline: 0; }
+  .clear { border: 0; background: none; color: var(--sub); padding: 6px; border-radius: 8px; font-size: .85rem; text-decoration: underline; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0 4px; }
+  .kind { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+    background: #fff; font-size: .88rem; font-weight: 550; transition: background .18s, border-color .18s, color .18s; }
+  .kind i { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--ink)); flex: none; }
+  .kind b { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--sub); }
+  .kind:hover { border-color: #7eae94; }
+  .kind[aria-pressed="true"] { background: #173e32; border-color: #173e32; color: #fff; }
+  .kind[aria-pressed="true"] b { color: #cfe9d5; }
+  .area { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: .85rem; color: var(--sub); }
+  .area select { appearance: none; border: 1px solid #bdcebf; border-radius: 10px; min-height: 38px; padding: 6px 32px 6px 11px; font-size: .88rem; background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4 7 5 5 5-5' stroke='%233c5f4d' fill='none' stroke-width='1.8'/%3E%3C/svg%3E") right 10px center/15px no-repeat; max-width: 260px; }
+  .found { font-size: .86rem; color: var(--sub); margin: 8px 0 8px; min-height: 1.2em; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .skill { border: 1px solid var(--line); background: #fdfefc; border-radius: 12px; padding: 10px 11px; display: flex; align-items: flex-start; text-align: left;
+    gap: 10px; min-height: 54px; line-height: 1.25; font-size: .9rem; overflow-wrap: anywhere; transition: background .18s, border-color .18s, box-shadow .18s; }
+  .skill:hover { border-color: #92b39b; box-shadow: 0 3px 12px #1c5e3712; }
+  .skill .box { display: grid; place-items: center; border: 1.5px solid #98ae9e; border-radius: 5px; width: 18px; height: 18px; flex: none; color: #fff; font-size: .75rem; margin-top: 1px; }
+  .skill .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .skill small { color: var(--sub); font-size: .75rem; display: flex; align-items: center; gap: 5px; }
+  .skill small i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: none; }
+  .skill[aria-pressed="true"] { background: var(--mint); border-color: #79a68c; color: var(--deep); box-shadow: inset 0 0 0 1px #9bbfa3; }
+  .skill[aria-pressed="true"] .box { background: #1c684a; border-color: #1c684a; }
+  .more { margin-top: 12px; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 16px; font-weight: 650; min-height: 44px; }
+  .more:hover { border-color: #7eae94; color: var(--green); }
+  .none { padding: 18px; border: 1px dashed #a0baaa; border-radius: 14px; background: #f2f7f1; color: var(--sub); font-size: .92rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .area { margin-left: 0; width: 100%; } .area select { max-width: none; flex: 1; min-width: 0; text-overflow: ellipsis; } }
+  @media (max-width: 420px) { .studio { padding: 14px 12px; border-radius: 14px; } .grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<section class="studio" aria-label="Select your skills">
+  <label class="search" for="q">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"></circle><path d="m15 15 6 6"></path></svg>
+    <span class="sr">Search for a skill</span>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search skills…" aria-describedby="found">
+    <button class="clear" id="clear" type="button" hidden>Clear</button>
+  </label>
+  <div class="filters">
+    <div role="group" aria-label="Type of skill" id="kinds" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    <label class="area" for="area">Area <select id="area"></select></label>
+  </div>
+  <p class="found" id="found" aria-live="polite"></p>
+  <div class="grid" id="grid" role="group" aria-label="Skills: press a skill to add or remove it"></div>
+  <button class="more" id="more" type="button" hidden>Show more skills</button>
+  <div class="sr" id="announce" aria-live="polite"></div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const send = (type, data) => window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type }, data || {}), '*');
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const STEP = 24;
+  let cat = [], byLabel = new Map(), kinds = [], colours = {}, areasByKind = {}, minSkills = 6;
+  let selected = [], seq = 0, seeded = false;
+  let kind = 'All', area = '', query = '', limit = STEP;
+
+  function rank(s, q) {
+    if (!q) return 0;
+    const name = s.n.toLowerCase(), every = s.e.toLowerCase(), label = s.l.toLowerCase();
+    if (name.startsWith(q) || label.startsWith(q)) return 0;
+    if (every && every.split(/[ ,]+/).some(w => w.startsWith(q))) return 1;
+    if (name.split(/[\s()/,-]+/).some(w => w.startsWith(q))) return 1;
+    if (name.includes(q) || every.includes(q) || label.includes(q)) return 2;
+    if (s.a.toLowerCase().includes(q)) return 3;
+    return -1;
+  }
+  function matches() {
+    const q = query.trim().toLowerCase();
+    const out = [];
+    for (const s of cat) {
+      if (kind !== 'All' && s.k !== kind) continue;
+      if (area && s.a !== area) continue;
+      const r = rank(s, q);
+      if (r >= 0) out.push([r, s]);
+    }
+    out.sort((a, b) => a[0] - b[0] || kinds.indexOf(a[1].k) - kinds.indexOf(b[1].k) || b[1].p - a[1].p || a[1].n.localeCompare(b[1].n));
+    return out.map(x => x[1]);
+  }
+  function skillButton(s) {
+    const on = selected.includes(s.l);
+    return `<button type="button" class="skill" data-l="${esc(s.l)}" aria-pressed="${on}"${s.f ? ' title="In the job data: ' + esc(s.f) + '"' : ''} style="--c:${colours[s.k] || '#999'}">` +
+      `<span class="box" aria-hidden="true">${on ? '✓' : ''}</span><span class="txt"><span>${esc(s.n)}${s.h ? ' (' + esc(s.h) + ')' : ''}</span>` +
+      `<small><i aria-hidden="true"></i>${esc(s.a)}</small>${s.f ? '<span class="sr">, in the job data: ' + esc(s.f) + '</span>' : ''}</span></button>`;
+  }
+  function drawGrid(focusIndex) {
+    const all = matches(), shown = all.slice(0, limit);
+    const language = /^(mala|melay|bahas|bm\b|french|fran|german|deutsch|luxem|chin|mandarin|tamil|arab|japan|korea|span|ital|portug|dutch)/i.test(query.trim());
+    $('grid').innerHTML = shown.length ? shown.map(skillButton).join('') : language && !all.length ?
+      `<p class="none">“${esc(query.trim())}” is not in the data: the job ads come from Luxembourg, so the only languages you can choose are English skills.</p>` :
+      `<p class="none">No skill matches “${esc(query)}”${kind !== 'All' ? ' in ' + esc(kind) : ''}${area ? ' (' + esc(area) + ')' : ''}. Try a shorter word, or choose All skills.</p>`;
+    $('found').textContent = query.trim() ? `${all.length} ${all.length === 1 ? 'skill matches' : 'skills match'} “${query.trim()}”` :
+      `${all.length} ${all.length === 1 ? 'skill' : 'skills'}${kind !== 'All' ? ' in ' + kind : ''}${area ? ' · ' + area : ''} · most asked-for first`;
+    $('more').hidden = all.length <= limit;
+    $('more').textContent = `Show ${Math.min(STEP, all.length - limit)} more`;
+    if (focusIndex !== undefined) { const b = $('grid').querySelectorAll('.skill')[focusIndex]; if (b) b.focus({ preventScroll: false }); }
+    height();
+  }
+  function drawKinds() {
+    const counts = Object.fromEntries(kinds.map(k => [k, 0]));
+    for (const l of selected) { const s = byLabel.get(l); if (s) counts[s.k]++; }
+    $('kinds').innerHTML = [['All', null]].concat(kinds.map(k => [k, counts[k]])).map(([k, n]) =>
+      `<button type="button" class="kind" data-kind="${esc(k)}" aria-pressed="${kind === k}" style="--c:${colours[k] || '#102f29'}">` +
+      (k === 'All' ? '' : '<i aria-hidden="true"></i>') + `<span>${k === 'All' ? 'All skills' : esc(k)}</span>` +
+      (n === null ? '' : `<b aria-label="${n} chosen">${n}</b>`) + '</button>').join('');
+    const areas = kind === 'All' ? kinds.flatMap(k => areasByKind[k] || []) : (areasByKind[kind] || []);
+    if (area && !areas.includes(area)) area = '';
+    $('area').innerHTML = `<option value="">All areas</option>` + areas.map(a => `<option ${a === area ? 'selected' : ''}>${esc(a)}</option>`).join('');
+  }
+  function sync(button) {
+    const on = selected.includes(button.dataset.l);
+    button.setAttribute('aria-pressed', String(on));
+    button.querySelector('.box').textContent = on ? '✓' : '';
+  }
+  function toggle(label) {
+    const i = selected.indexOf(label);
+    if (i >= 0) selected.splice(i, 1); else selected.push(label);
+    seq += 1;
+    send('streamlit:setComponentValue', { value: { skills: selected.slice(), seq }, dataType: 'json' });
+    const s = byLabel.get(label);
+    const need = Math.max(0, minSkills - selected.length);
+    $('announce').textContent = `${s ? s.n : label} ${i >= 0 ? 'removed' : 'added'}. ${selected.length} of ${minSkills} skills selected.` +
+      (need ? ` Choose ${need} more to continue.` : '');
+    $('grid').querySelectorAll('.skill').forEach(b => { if (b.dataset.l === label) sync(b); });
+    drawKinds();
+  }
+  function height() { send('streamlit:setFrameHeight', { height: Math.ceil(document.documentElement.getBoundingClientRect().height) + 2 }); }
+
+  // The search hint: the long example where the box has room for all of it, else the short one. The box's own
+  // width is measured (inside the component, beside the icon and the Clear button), with the font it is drawn in.
+  const HINT_LONG = 'Search skills, e.g. Python, Excel or teamwork', HINT_SHORT = 'Search skills…';
+  let ruler = null;
+  function fitHint() {
+    const q = $('q'), cs = getComputedStyle(q);
+    const room = q.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    let need = Infinity;
+    try {
+      ruler = ruler || document.createElement('canvas').getContext('2d');
+      ruler.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      need = ruler.measureText(HINT_LONG).width + 8;        // a little spare, so the last letters never touch the edge
+    } catch (e) {}
+    const hint = room > 0 && need <= room ? HINT_LONG : HINT_SHORT;
+    if (q.placeholder !== hint) q.placeholder = hint;
+  }
+
+  $('grid').addEventListener('click', e => { const b = e.target.closest('.skill'); if (b) toggle(b.dataset.l); });
+  $('grid').addEventListener('keydown', e => {           // arrow keys move between skills, like a grid
+    const b = e.target.closest('.skill'); if (!b) return;
+    const items = [...$('grid').querySelectorAll('.skill')], i = items.indexOf(b);
+    const cols = getComputedStyle($('grid')).gridTemplateColumns.split(' ').length;
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + cols, ArrowUp: i - cols, Home: 0, End: items.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); (items[Math.max(0, Math.min(items.length - 1, to))] || b).focus();
+  });
+  $('kinds').addEventListener('click', e => { const b = e.target.closest('.kind'); if (!b) return; kind = b.dataset.kind; limit = STEP; drawKinds(); drawGrid();
+    $('kinds').querySelector(`[data-kind="${CSS.escape(kind)}"]`).focus(); });
+  $('area').addEventListener('change', e => { area = e.target.value; limit = STEP; drawGrid(); });
+  $('q').addEventListener('input', e => { query = e.target.value; limit = STEP; $('clear').hidden = !query; drawGrid(); });
+  $('clear').addEventListener('click', e => { e.preventDefault(); query = ''; $('q').value = ''; $('clear').hidden = true; limit = STEP; drawGrid(); $('q').focus(); });
+  $('more').addEventListener('click', () => { const old = limit; limit += STEP; drawGrid(old); });
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if (d.type !== 'streamlit:render') return;
+    const a = d.args || {};
+    if (!cat.length && a.catalogue) {
+      cat = a.catalogue; byLabel = new Map(cat.map(s => [s.l, s])); kinds = a.kinds || []; colours = a.colours || {}; minSkills = a.min_skills || 6;
+      for (const s of cat) { (areasByKind[s.k] = areasByKind[s.k] || []).includes(s.a) || areasByKind[s.k].push(s.a); }
+    }
+    // Python's list is the truth, unless one of our own newer changes is still on its way to Python
+    if (!seeded) { seq = a.ack || 0; seeded = true; }
+    if ((a.ack || 0) >= seq) {
+      const changed = JSON.stringify(selected) !== JSON.stringify(a.selected || []);
+      selected = (a.selected || []).slice();
+      if (changed || !$('grid').children.length) { drawKinds(); drawGrid(); }
+    }
+    height();
+  });
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(height).observe(document.body);
+    new ResizeObserver(fitHint).observe($('q'));
+  } else window.addEventListener('resize', fitHint);
+  fitHint();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHint);
+  send('streamlit:componentReady', { apiVersion: 1 });
+})();
+</script>
+</body>
+</html>
