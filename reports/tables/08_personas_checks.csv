@@ -1,0 +1,8 @@
+persona,skills given,known to the engine,unknown,first career,first role,probability %,(a) expected role first,(b) expected career in top 3,(c) no known or implied skill suggested,(d) Priority or Core in top 5 gaps,(e) unknown names reported,non-IT jobs shown,checks passed
+Second-year CS student,8,7,Bahasa Melayu,Software Engineer (Java / C++),Software Developer,96.5,True,,True,True,True,0,4 of 4
+Data science student,7,7,-,Data Scientist / Machine Learning Engineer,Software Developer,77.7,True,True,True,True,True,3,5 of 5
+Network (netcentric) student,7,7,-,Systems Administrator (general),Systems Administrator,53.3,True,True,True,True,True,3,5 of 5
+Information systems student,7,7,-,Business Applications Developer,Software Developer,87.3,True,True,True,True,True,3,5 of 5
+Web and mobile student,8,8,-,Web Developer,Software Developer,96.0,True,True,True,True,True,1,5 of 5
+Cyber security student,7,7,-,"IT Security, Risk & Audit Specialist",IT Support and Expertise,92.2,True,True,True,True,True,0,5 of 5
+"First-year student, few skills",3,3,-,Business Applications Developer,Software Developer,45.4,,,True,True,True,0,3 of 3
