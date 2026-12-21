@@ -1,0 +1,438 @@
+col,skill,label,skill_type,group
+0,ABAP,ABAP,technical,ERP & business software
+1,AJAX,AJAX,technical,Web & front-end
+2,ASP.NET,ASP.NET,technical,Programming & software engineering
+3,Agile development,Agile development,technical,Project & process methods
+4,Agile project management,Agile project management,technical,Project & process methods
+5,Android (mobile operating systems),Android (mobile operating systems),technical,Mobile development
+6,Angular,Angular,technical,Web & front-end
+7,Ansible,Ansible,technical,Cloud & DevOps
+8,Apache Maven,Apache Maven,technical,Cloud & DevOps
+9,Apache Tomcat,Apache Tomcat,technical,Infrastructure & systems
+10,C#,C#,technical,Programming & software engineering
+11,C\+\+,C++,technical,Programming & software engineering
+12,COBOL,COBOL,technical,Programming & software engineering
+13,CSS,CSS,technical,Web & front-end
+14,Cisco,Cisco,technical,Networking & telecom
+15,DB2,DB2,technical,Databases
+16,DevOps,DevOps,technical,Cloud & DevOps
+17,Drupal,Drupal,technical,Web & front-end
+18,Eclipse (integrated development environment software),Eclipse (integrated development environment software),technical,Programming & software engineering
+19,English,English,language,English
+20,GDPR,GDPR,technical,Cybersecurity
+21,Groovy,Groovy,technical,Programming & software engineering
+22,Hadoop,Hadoop,technical,Data & AI
+23,IBM WebSphere,IBM WebSphere,technical,Web & front-end
+24,ICT communications protocols,ICT communications protocols,technical,Networking & telecom
+25,ICT encryption,ICT encryption,technical,Cybersecurity
+26,ICT networking hardware,ICT networking hardware,technical,Networking & telecom
+27,ICT project management methodologies,ICT project management methodologies,technical,Project & process methods
+28,ICT security standards,ICT security standards,technical,Cybersecurity
+29,ICT system integration,ICT system integration,technical,Infrastructure & systems
+30,Internet of Things,Internet of Things,technical,Hardware & embedded
+31,Java (computer programming),Java (computer programming),technical,Programming & software engineering
+32,JavaScript,JavaScript,technical,Web & front-end
+33,JavaScript Framework,JavaScript Framework,technical,Web & front-end
+34,Jboss,Jboss,technical,Infrastructure & systems
+35,Jenkins (tools for software configuration management),Jenkins (tools for software configuration management),technical,Cloud & DevOps
+36,LDAP,LDAP,technical,Infrastructure & systems
+37,LESS,LESS,technical,Web & front-end
+38,LINQ,LINQ,technical,Programming & software engineering
+39,Lean project management,Lean project management,technical,Project & process methods
+40,MATLAB,MATLAB,technical,Data & AI
+41,ML (computer programming),ML (computer programming),technical,Data & AI
+42,Microsoft Access,Microsoft Access,technical,Office software
+43,Microsoft Visio,Microsoft Visio,technical,Office software
+44,MySQL,MySQL,technical,Databases
+45,NoSQL,NoSQL,technical,Databases
+46,Objective-C,Objective-C,technical,Mobile development
+47,Oracle Warehouse Builder,Oracle (general),technical,Databases
+48,Oracle Data Integrator,Oracle Data Integrator,technical,Data & AI
+49,Oracle WebLogic,Oracle WebLogic,technical,Web & front-end
+50,PHP,PHP,technical,Web & front-end
+51,Perl,Perl,technical,Programming & software engineering
+52,PostgreSQL,PostgreSQL,technical,Databases
+53,Prince2 project management,Prince2 project management,technical,Project & process methods
+54,Puppet (tools for software configuration management),Puppet (tools for software configuration management),technical,Cloud & DevOps
+55,Python (computer programming),Python (computer programming),technical,Programming & software engineering
+56,R,R,technical,Data & AI
+57,Ruby (computer programming),Ruby (computer programming),technical,Programming & software engineering
+58,SAP Data Services,SAP (general),technical,ERP & business software
+59,SAP R3,SAP R3,technical,ERP & business software
+60,SQL,SQL,technical,Databases
+61,SQL Server,SQL Server,technical,Databases
+62,SQL Server Integration Services,SQL Server Integration Services,technical,Data & AI
+63,Scala,Scala,technical,Programming & software engineering
+64,Swift (computer programming),Swift (computer programming),technical,Mobile development
+65,TypeScript,TypeScript,technical,Web & front-end
+66,Visual Studio .NET,Visual Studio .NET,technical,Programming & software engineering
+67,WordPress,WordPress,technical,Web & front-end
+68,World Wide Web Consortium standards,World Wide Web Consortium standards,technical,Web & front-end
+69,accounting,accounting,business & domain,Finance & banking
+70,adapt to change,adapt to change,soft,attitudes
+71,adapt to changing situations,adapt to changing situations,soft,attitudes and values
+72,address an audience,address an audience,soft,"communication, collaboration and creativity"
+73,adjust priorities,adjust priorities,soft,management skills
+74,administer ICT system,administer ICT system,technical,Infrastructure & systems
+75,advise on customs regulations,advise on customs regulations,business & domain,Law & compliance
+76,advise others,advise others,soft,"communication, collaboration and creativity"
+77,algorithms,algorithms,technical,Programming & software engineering
+78,analyse big data,analyse big data,technical,Data & AI
+79,analyse business requirements,analyse business requirements,business & domain,Business analysis & management
+80,analyse issues,analyse issues,business & domain,Other domain knowledge
+81,analyse own performance,analyse own performance,soft,management skills
+82,apply change management,apply change management,technical,Project & process methods
+83,apply information security policies,apply information security policies,technical,Cybersecurity
+84,apply strategic thinking,apply strategic thinking,soft,management skills
+85,architectural design,architectural design,technical,Programming & software engineering
+86,arrange audit,arrange audit,business & domain,Business analysis & management
+87,arrange ordering of products for customers,arrange ordering of products for customers,soft,"communication, collaboration and creativity"
+88,assertiveness,assertiveness,soft,generic programmes and qualifications
+89,assist customers,assist customers,business & domain,"Sales, marketing & customers"
+90,assist in fund management,assist in fund management,business & domain,Finance & banking
+91,assume responsibility,assume responsibility,soft,attitudes and values
+92,attack vectors,attack vectors,technical,Cybersecurity
+93,attend to detail,attend to detail,soft,attitudes
+94,audit techniques,audit techniques,business & domain,Business analysis & management
+95,automation technology,automation technology,technical,Hardware & embedded
+96,banking activities,banking activities,business & domain,Finance & banking
+97,blueprints,blueprints,business & domain,Other domain knowledge
+98,bookkeeping regulations,bookkeeping regulations,business & domain,Law & compliance
+99,brainstorm ideas,brainstorm ideas,soft,"communication, collaboration and creativity"
+100,build business relationships,build business relationships,soft,"communication, collaboration and creativity"
+101,build networks,build networks,soft,social and communication skills and competences
+102,build team spirit,build team spirit,soft,social and communication skills and competences
+103,build trust,build trust,soft,"communication, collaboration and creativity"
+104,building automation,building automation,business & domain,Other domain knowledge
+105,business analysis,business analysis,business & domain,Business analysis & management
+106,business intelligence,business intelligence,technical,Data & AI
+107,business model,business model,business & domain,Business analysis & management
+108,business process modelling,business process modelling,technical,Project & process methods
+109,business processes,business processes,business & domain,Business analysis & management
+110,cartography,cartography,business & domain,Other domain knowledge
+111,circulate information,circulate information,soft,"communication, collaboration and creativity"
+112,cloud security and compliance,cloud security and compliance,technical,Cybersecurity
+113,cloud technologies,cloud technologies,technical,Cloud & DevOps
+114,coach clients,coach clients,soft,"communication, collaboration and creativity"
+115,coaching techniques,coaching techniques,business & domain,Other domain knowledge
+116,collaborate with designers,collaborate with designers,soft,"communication, collaboration and creativity"
+117,collaborate with engineers,collaborate with engineers,soft,"communication, collaboration and creativity"
+118,communicate with customers,communicate with customers,business & domain,"Sales, marketing & customers"
+119,communicate with stakeholders,communicate with stakeholders,soft,"communication, collaboration and creativity"
+120,communication,communication,soft,generic programmes and qualifications
+121,company policies,company policies,business & domain,Other domain knowledge
+122,computer equipment,computer equipment,technical,Infrastructure & systems
+123,computer forensics,computer forensics,technical,Cybersecurity
+124,computer vision,computer vision,technical,Data & AI
+125,concepts of telecommunications,concepts of telecommunications,technical,Networking & telecom
+126,conflict management,conflict management,business & domain,Business analysis & management
+127,contact customers,contact customers,soft,"communication, collaboration and creativity"
+128,continuous improvement philosophies,continuous improvement philosophies,business & domain,Other domain knowledge
+129,control engineering,control engineering,technical,Hardware & embedded
+130,control financial resources,control financial resources,soft,management skills
+131,control objectives for information and related technology,control objectives for information and related technology,technical,Project & process methods
+132,control production,control production,business & domain,Business analysis & management
+133,control systems,control systems,technical,Hardware & embedded
+134,cooperate at inter-professional level,cooperate at inter-professional level,soft,"communication, collaboration and creativity"
+135,cooperate with colleagues,cooperate with colleagues,soft,"communication, collaboration and creativity"
+136,cooperate with professionals,cooperate with professionals,soft,"communication, collaboration and creativity"
+137,coordinate events,coordinate events,soft,management skills
+138,coordinate security,coordinate security,technical,Cybersecurity
+139,cope with stress,cope with stress,soft,attitudes
+140,cope with uncertainty,cope with uncertainty,soft,attitudes
+141,corporate social responsibility,corporate social responsibility,business & domain,Other domain knowledge
+142,cost management,cost management,business & domain,Finance & banking
+143,counsel clients,counsel clients,business & domain,"Sales, marketing & customers"
+144,create prototype of user experience solutions,create prototype of user experience solutions,technical,Web & front-end
+145,create solutions to problems,create solutions to problems,soft,"communication, collaboration and creativity"
+146,critically evaluate information and its sources ,critically evaluate information and its sources,soft,life skills and competences
+147,customer insight,customer insight,business & domain,"Sales, marketing & customers"
+148,customer relationship management,customer relationship management,business & domain,Business analysis & management
+149,customer segmentation,customer segmentation,business & domain,"Sales, marketing & customers"
+150,customer service,customer service,business & domain,"Sales, marketing & customers"
+151,cyber security,cyber security,technical,Cybersecurity
+152,data analytics,data analytics,technical,Data & AI
+153,"data extraction, transformation and loading tools","data extraction, transformation and loading tools",technical,Data & AI
+154,data mining,data mining,technical,Data & AI
+155,data models,data models,technical,Databases
+156,data protection,data protection,technical,Cybersecurity
+157,data storage,data storage,technical,Databases
+158,data warehouse,data warehouse,technical,Data & AI
+159,decommissioning,decommissioning,technical,Infrastructure & systems
+160,deep learning,deep learning,technical,Data & AI
+161,define technical requirements,define technical requirements,business & domain,Business analysis & management
+162,delegate responsibilities,delegate responsibilities,soft,management skills
+163,demonstrate curiosity,demonstrate curiosity,soft,attitudes
+164,demonstrate trustworthiness,demonstrate trustworthiness,soft,social and communication skills and competences
+165,demonstrate willingness to learn,demonstrate willingness to learn,soft,attitudes
+166,deploy ICT systems,deploy ICT systems,technical,Cloud & DevOps
+167,deploy cloud resource,deploy cloud resource,technical,Cloud & DevOps
+168,design principles,design principles,technical,Programming & software engineering
+169,design process,design process,business & domain,Business analysis & management
+170,design prototypes,design prototypes,technical,Web & front-end
+171,design thinking,design thinking,business & domain,Other domain knowledge
+172,detect bottlenecks,detect bottlenecks,technical,Infrastructure & systems
+173,develop ICT test suite,develop ICT test suite,technical,Testing & quality
+174,develop business case,develop business case,soft,management skills
+175,develop innovative mobility solutions,develop innovative mobility solutions,soft,"communication, collaboration and creativity"
+176,develop new products,develop new products,business & domain,Business analysis & management
+177,develop predictive models,develop predictive models,technical,Data & AI
+178,develop staff,develop staff,soft,management skills
+179,develop strategy to solve problems,develop strategy to solve problems,soft,management skills
+180,distributed computing,distributed computing,technical,Cloud & DevOps
+181,distributed directory information services,distributed directory information services,technical,Infrastructure & systems
+182,do cloud refactoring,do cloud refactoring,technical,Cloud & DevOps
+183,document management,document management,business & domain,Business analysis & management
+184,electrical engineering,electrical engineering,business & domain,Other domain knowledge
+185,electrical equipment components,electrical equipment components,business & domain,Other domain knowledge
+186,electricity principles,electricity principles,business & domain,Other domain knowledge
+187,embedded systems,embedded systems,technical,Hardware & embedded
+188,engineering processes,engineering processes,business & domain,Business analysis & management
+189,ensure customer orientation,ensure customer orientation,soft,transversal
+190,ensure information security,ensure information security,technical,Cybersecurity
+191,entrepreneurship,entrepreneurship,soft,"business, administration and law"
+192,ergonomics,ergonomics,business & domain,Other domain knowledge
+193,ethics,ethics,business & domain,Other domain knowledge
+194,execute software tests,execute software tests,technical,Testing & quality
+195,express yourself creatively,express yourself creatively,soft,life skills and competences
+196,financial analysis,financial analysis,business & domain,Finance & banking
+197,financial capability,financial capability,business & domain,Finance & banking
+198,financial engineering,financial engineering,business & domain,Finance & banking
+199,financial jurisdiction,financial jurisdiction,business & domain,Finance & banking
+200,financial management,financial management,business & domain,Finance & banking
+201,financial markets,financial markets,business & domain,Finance & banking
+202,financial products,financial products,business & domain,Finance & banking
+203,financial statements,financial statements,business & domain,Finance & banking
+204,firmware,firmware,technical,Infrastructure & systems
+205,focus on service,focus on service,business & domain,Other domain knowledge
+206,foreign valuta,foreign valuta,business & domain,Finance & banking
+207,forensic intelligence,forensic intelligence,technical,Cybersecurity
+208,gather data,gather data,technical,Data & AI
+209,geographic information systems,geographic information systems,business & domain,Other domain knowledge
+210,graphic design,graphic design,business & domain,Other domain knowledge
+211,ground segment,ground segment,technical,Networking & telecom
+212,guide staff,guide staff,soft,"communication, collaboration and creativity"
+213,handle incidents,handle incidents,technical,Infrastructure & systems
+214,hardware architectures,hardware architectures,technical,Infrastructure & systems
+215,hardware materials,hardware materials,technical,Infrastructure & systems
+216,have computer literacy,have computer literacy,technical,Office software
+217,health and safety in the workplace,health and safety in the workplace,business & domain,Other domain knowledge
+218,human resource management,human resource management,business & domain,Business analysis & management
+219,iOS,iOS,technical,Mobile development
+220,identify customer's needs,identify customer's needs,soft,"communication, collaboration and creativity"
+221,identify problems,identify problems,soft,thinking skills and competences
+222,identify process improvements,identify process improvements,soft,management skills
+223,implement ICT recovery system,implement ICT recovery system,technical,Infrastructure & systems
+224,improve business processes,improve business processes,business & domain,Business analysis & management
+225,industrial engineering,industrial engineering,business & domain,Other domain knowledge
+226,industrial software,industrial software,technical,Hardware & embedded
+227,information confidentiality,information confidentiality,technical,Cybersecurity
+228,information security strategy,information security strategy,technical,Cybersecurity
+229,inspect data,inspect data,technical,Data & AI
+230,install software,install software,technical,Infrastructure & systems
+231,instruct others,instruct others,soft,"communication, collaboration and creativity"
+232,integrated circuits,integrated circuits,technical,Hardware & embedded
+233,integrated development environment software,integrated development environment software,technical,Programming & software engineering
+234,interact verbally in English,interact verbally in English,language,English
+235,internal auditing,internal auditing,business & domain,Business analysis & management
+236,international financial reporting standards,international financial reporting standards,business & domain,Finance & banking
+237,key risk indicators,key risk indicators,business & domain,Business analysis & management
+238,knowledge management,knowledge management,business & domain,Business analysis & management
+239,lead a team,lead a team,soft,management skills
+240,lead others,lead others,soft,management skills
+241,leadership principles,leadership principles,soft,generic programmes and qualifications
+242,lean manufacturing,lean manufacturing,technical,Project & process methods
+243,learning management systems,learning management systems,technical,ERP & business software
+244,learning technologies,learning technologies,business & domain,Other domain knowledge
+245,leasing process,leasing process,business & domain,Finance & banking
+246,liaise with colleagues,liaise with colleagues,soft,"communication, collaboration and creativity"
+247,liaise with engineers,liaise with engineers,soft,"communication, collaboration and creativity"
+248,liaise with industrial professionals,liaise with industrial professionals,soft,"communication, collaboration and creativity"
+249,liaise with managers,liaise with managers,soft,"communication, collaboration and creativity"
+250,listen actively,listen actively,soft,"communication, collaboration and creativity"
+251,logging,logging,technical,Infrastructure & systems
+252,logic,logic,business & domain,Other domain knowledge
+253,logistics,logistics,business & domain,Business analysis & management
+254,machine learning,machine learning,technical,Data & AI
+255,maintain database,maintain database,technical,Databases
+256,maintain financial records,maintain financial records,business & domain,Finance & banking
+257,maintain internal communication systems,maintain internal communication systems,soft,"communication, collaboration and creativity"
+258,maintain internet protocol configuration,maintain internet protocol configuration,technical,Networking & telecom
+259,maintenance operations,maintenance operations,business & domain,Other domain knowledge
+260,make decisions,make decisions,soft,management skills
+261,manage ICT virtualisation environments,manage ICT virtualisation environments,technical,Cloud & DevOps
+262,manage a team,manage a team,soft,management skills
+263,manage accounts,manage accounts,business & domain,Finance & banking
+264,manage alarm system,manage alarm system,business & domain,Business analysis & management
+265,manage budgets,manage budgets,business & domain,Finance & banking
+266,manage business knowledge,manage business knowledge,soft,management skills
+267,manage contracts,manage contracts,soft,"communication, collaboration and creativity"
+268,manage data,manage data,technical,Databases
+269,manage database,manage database,technical,Databases
+270,manage digital documents,manage digital documents,technical,Office software
+271,manage inventory,manage inventory,soft,management skills
+272,manage keys for data protection,manage keys for data protection,technical,Cybersecurity
+273,manage localisation,manage localisation,soft,"communication, collaboration and creativity"
+274,manage personnel,manage personnel,soft,management skills
+275,manage portfolio,manage portfolio,soft,"communication, collaboration and creativity"
+276,manage processes,manage processes,business & domain,Business analysis & management
+277,manage quality,manage quality,soft,attitudes
+278,manage quantitative data,manage quantitative data,technical,Data & AI
+279,manage resources,manage resources,soft,management skills
+280,manage schedule of tasks,manage schedule of tasks,soft,management skills
+281,manage securities,manage security,technical,Cybersecurity
+282,manage software releases,manage software releases,technical,Cloud & DevOps
+283,manage staff,manage staff,soft,management skills
+284,manage supplies,manage supplies,soft,management skills
+285,manage system security,manage system security,technical,Cybersecurity
+286,manage tests,manage tests,technical,Testing & quality
+287,manage time,manage time,soft,management skills
+288,manage work,manage work,soft,management skills
+289,manufacturing processes,manufacturing processes,business & domain,Business analysis & management
+290,market analysis,market analysis,business & domain,"Sales, marketing & customers"
+291,market entry planning,market entry planning,business & domain,"Sales, marketing & customers"
+292,marketing management,marketing management,business & domain,Business analysis & management
+293,marketing principles,marketing principles,business & domain,"Sales, marketing & customers"
+294,mechanical engineering,mechanical engineering,business & domain,Other domain knowledge
+295,mechanical systems,mechanical systems,business & domain,Other domain knowledge
+296,meet commitments,meet commitments,soft,attitudes
+297,meet deadlines,meet deadlines,soft,attitudes and values
+298,metrology,metrology,business & domain,Other domain knowledge
+299,migration,migration,technical,Infrastructure & systems
+300,mobile device management,mobile device management,technical,Mobile development
+301,monitor customer service,monitor customer service,soft,management skills
+302,monitor recommendation follow-up,monitor recommendation follow-up,soft,management skills
+303,motivate others,motivate others,soft,management skills
+304,natural language processing,natural language processing,technical,Data & AI
+305,negotiate compromises,negotiate compromises,soft,"communication, collaboration and creativity"
+306,negotiate with stakeholders,negotiate with stakeholders,soft,"communication, collaboration and creativity"
+307,normalise data,normalise data,technical,Data & AI
+308,object-oriented modelling,object-oriented modelling,technical,Programming & software engineering
+309,observe confidentiality,observe confidentiality,soft,professional conduct
+310,obtain financial information,obtain financial information,business & domain,Finance & banking
+311,office administration,office administration,business & domain,Other domain knowledge
+312,online analytical processing,online analytical processing,technical,Data & AI
+313,operate 3D computer graphics software,operate 3D computer graphics software,technical,Programming & software engineering
+314,operate relational database management system,operate relational database management system,technical,Databases
+315,operating systems,operating systems,technical,Infrastructure & systems
+316,operations department processes,operations department processes,business & domain,Business analysis & management
+317,optimise production,optimise production,soft,management skills
+318,organisational structure,organisational structure,business & domain,Business analysis & management
+319,organise information,organise information,business & domain,Other domain knowledge
+320,organise training,organise training,soft,management skills
+321,participate in training sessions,participate in training sessions,soft,"communication, collaboration and creativity"
+322,patents,patents,business & domain,Law & compliance
+323,pedagogy,pedagogy,business & domain,Other domain knowledge
+324,penetration testing tool,penetration testing tool,technical,Cybersecurity
+325,perform backups,perform backups,technical,Infrastructure & systems
+326,perform business analysis,perform business analysis,business & domain,Business analysis & management
+327,perform clerical duties,perform clerical duties,business & domain,Business analysis & management
+328,perform customer management,perform customer management,business & domain,Business analysis & management
+329,perform data mining,perform data mining,technical,Data & AI
+330,perform procurement processes,perform procurement processes,soft,"communication, collaboration and creativity"
+331,perform project management,perform project management,technical,Project & process methods
+332,perform services in a flexible manner,perform services in a flexible manner,soft,attitudes and values
+333,perform studies and field investigation,perform studies and field investigation,business & domain,Other domain knowledge
+334,perform system analysis,perform system analysis,business & domain,Other domain knowledge
+335,personal development,personal development,soft,generic programmes and qualifications
+336,physics,physics,business & domain,Other domain knowledge
+337,plan schedule,plan schedule,soft,management skills
+338,principles of artificial intelligence,principles of artificial intelligence,technical,Data & AI
+339,process customer orders,process customer orders,soft,management skills
+340,process qualitative information,process qualitative information,soft,information skills
+341,product life-cycle,product life-cycle,business & domain,"Sales, marketing & customers"
+342,production processes,production processes,business & domain,Business analysis & management
+343,programmable logic controller,programmable logic controller,business & domain,Other domain knowledge
+344,project management,project management,technical,Project & process methods
+345,project management principles,project management principles,technical,Project & process methods
+346,"promote ideas, products, services ","promote ideas, products, services",soft,social and communication skills and competences
+347,promote sustainability,promote sustainability,soft,"communication, collaboration and creativity"
+348,provide documentation,provide documentation,soft,management skills
+349,provide information,provide information,business & domain,Other domain knowledge
+350,provide technical expertise,provide technical expertise,business & domain,Business analysis & management
+351,quality assurance methodologies,quality assurance methodologies,technical,Testing & quality
+352,quality assurance procedures,quality assurance procedures,technical,Testing & quality
+353,quality standards,quality standards,business & domain,Other domain knowledge
+354,query languages,query languages,technical,Databases
+355,real estate market,real estate market,business & domain,"Sales, marketing & customers"
+356,reflexion,reflexion,business & domain,Other domain knowledge
+357,report facts,report facts,soft,"communication, collaboration and creativity"
+358,research new ideas,research new ideas,business & domain,Other domain knowledge
+359,resolve conflicts,resolve conflicts,soft,"communication, collaboration and creativity"
+360,respect confidentiality obligations,respect confidentiality obligations,soft,professional conduct
+361,reverse engineering,reverse engineering,technical,Programming & software engineering
+362,risk financing techniques,risk financing techniques,business & domain,Finance & banking
+363,risk identification,risk identification,business & domain,Business analysis & management
+364,risk management,risk management,business & domain,Business analysis & management
+365,robotics,robotics,technical,Hardware & embedded
+366,root cause analysis,root cause analysis,technical,Infrastructure & systems
+367,sales activities,sales activities,business & domain,"Sales, marketing & customers"
+368,sales department processes,sales department processes,business & domain,Business analysis & management
+369,satisfy customers,satisfy customers,soft,attitudes and values
+370,schedule production,schedule production,soft,management skills
+371,search engine optimisation,search engine optimisation,technical,Web & front-end
+372,search engines,search engines,business & domain,Other domain knowledge
+373,securities,securities,business & domain,Finance & banking
+374,security regulations,security regulations,technical,Cybersecurity
+375,security threats,security threats,technical,Cybersecurity
+376,seek innovation in current practices,seek innovation in current practices,business & domain,Other domain knowledge
+377,sensors,sensors,technical,Hardware & embedded
+378,service-oriented modelling,service-oriented modelling,technical,Programming & software engineering
+379,show commitment,show commitment,soft,self-management skills and competences
+380,show entrepreneurial spirit,show entrepreneurial spirit,soft,management skills
+381,show initiative,show initiative,soft,self-management skills and competences
+382,show professional responsibility,show professional responsibility,soft,attitudes and values
+383,signal processing,signal processing,technical,Networking & telecom
+384,solution deployment,solution deployment,technical,Cloud & DevOps
+385,solve problems,solve problems,soft,thinking skills and competences
+386,solve technical problems,solve technical problems,technical,Other technical
+387,statistical quality control,statistical quality control,technical,Data & AI
+388,statistics,statistics,technical,Data & AI
+389,stay alert,stay alert,soft,attitudes and values
+390,stock market,stock market,business & domain,Finance & banking
+391,strategic planning,strategic planning,business & domain,Business analysis & management
+392,supervise work,supervise work,soft,management skills
+393,support managers,support managers,soft,"communication, collaboration and creativity"
+394,surface-mount technology,surface-mount technology,business & domain,Other domain knowledge
+395,surveying,surveying,business & domain,Other domain knowledge
+396,systems development life-cycle,systems development life-cycle,technical,Project & process methods
+397,team building,team building,soft,generic programmes and qualifications
+398,telecommunications engineering,telecommunications engineering,technical,Networking & telecom
+399,test procedures,test procedures,technical,Testing & quality
+400,think abstractly,think abstractly,soft,"communication, collaboration and creativity"
+401,think analytically,think analytically,soft,"communication, collaboration and creativity"
+402,think creatively,think creatively,soft,"communication, collaboration and creativity"
+403,think critically,think critically,soft,information skills
+404,think holistically,think holistically,soft,thinking skills and competences
+405,think innovately,think innovately,soft,thinking skills and competences
+406,think proactively,think proactively,soft,attitudes and values
+407,tools for ICT test automation,tools for ICT test automation,technical,Testing & quality
+408,tools for software configuration management,tools for software configuration management,technical,Cloud & DevOps
+409,track key performance indicators,track key performance indicators,business & domain,Business analysis & management
+410,trademarks,trademarks,business & domain,Law & compliance
+411,transmission technology,transmission technology,technical,Networking & telecom
+412,troubleshoot,troubleshoot,technical,Infrastructure & systems
+413,unified modelling language,unified modelling language,technical,Programming & software engineering
+414,unstructured data,unstructured data,technical,Data & AI
+415,use creative suite software,use creative suite software,technical,Office software
+416,use data processing techniques,use data processing techniques,technical,Data & AI
+417,use databases,use databases,technical,Databases
+418,use markup languages,use markup languages,technical,Web & front-end
+419,use mathematical tools and equipment,use mathematical tools and equipment,soft,information skills
+420,use microsoft office,use microsoft office,technical,Office software
+421,use online tools to collaborate,use online tools to collaborate,technical,Office software
+422,use presentation software,use presentation software,technical,Office software
+423,use questioning techniques,use questioning techniques,soft,"communication, collaboration and creativity"
+424,use spreadsheets software,use spreadsheets software,technical,Office software
+425,use word processing software,use word processing software,technical,Office software
+426,vertical markets,vertical markets,business & domain,"Sales, marketing & customers"
+427,web application security threats,web application security threats,technical,Cybersecurity
+428,web programming,web programming,technical,Web & front-end
+429,work efficiently,work efficiently,soft,attitudes
+430,work in an international environment,work in an international environment,soft,"communication, collaboration and creativity"
+431,work in an organised manner,work in an organised manner,soft,attitudes and values
+432,work in shifts,work in shifts,soft,"communication, collaboration and creativity"
+433,work in teams,work in teams,soft,"communication, collaboration and creativity"
+434,work independently,work independently,soft,attitudes
+435,write English,write English,language,English
+436,write specifications,write specifications,business & domain,Business analysis & management

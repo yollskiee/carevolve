@@ -1,7 +1,6 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
-models/
 
 # Secrets (e.g. the GitHub token in pat.env): never commit
 *.env

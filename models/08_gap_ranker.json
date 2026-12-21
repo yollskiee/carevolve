@@ -1,0 +1,17 @@
+{
+  "ranker": {
+    "level": "career",
+    "category_weight": {
+      "Priority": 1.25,
+      "Core": 1.0,
+      "Emerging": 1.0,
+      "Niche": 0.8,
+      "Declining": 0.6
+    },
+    "push_weight": 0.0
+  },
+  "name": "Career share + category",
+  "chosen_on": "NDCG@10, 2023 synthetic students, suggested-career setting",
+  "test_ndcg_at_10": 0.26076584708135264,
+  "test_recall_at_10": 0.3101067001257969
+}

@@ -1,0 +1,50 @@
+{
+  "main_model": "XGBoost",
+  "params": {
+    "max_depth": 6,
+    "n_estimators": 800,
+    "class_weights": "none"
+  },
+  "chosen_on": "macro F1, validation 2023",
+  "temperature": 1.0,
+  "naive_bayes_alpha": 2.0,
+  "best_settings": {
+    "Logistic regression": {
+      "scaled": false,
+      "C": 1,
+      "class_weights": "none"
+    },
+    "Random Forest": {
+      "max_features": "log2",
+      "min_samples_leaf": 1,
+      "class_weights": "none"
+    },
+    "XGBoost": {
+      "max_depth": 6,
+      "n_estimators": 800,
+      "class_weights": "none"
+    },
+    "LightGBM": {
+      "num_leaves": 63,
+      "n_estimators": 400,
+      "class_weights": "none"
+    }
+  },
+  "test_model": "trained on 2015-2022 with these settings (exactly the model chosen here); temperature from 2023",
+  "app_model": "retrained on all years with the same settings and temperature, after the test",
+  "test_passed": false,
+  "rule_model": "Naive Bayes",
+  "prototype_model": "XGBoost",
+  "prototype_decision": "after the test (post-test decision, stated in the thesis): macro F1 tied with Naive Bayes (difference within chance); XGBoost better on top-3 accuracy and honest percentages, which the app shows",
+  "roles": [
+    "Systems Administrator",
+    "IT Support and Expertise",
+    "IT Manager",
+    "Telecom Network Engineer",
+    "Software Developer",
+    "IT Consultant / Business Analyst",
+    "IT Operations"
+  ],
+  "test_macro_F1": 0.36204658778073207,
+  "test_top3_accuracy": 0.9233559375492825
+}

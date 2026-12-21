@@ -1,0 +1,17 @@
+{
+  "method": "Theta",
+  "why": "best on both test sets; top candidates tie overall, Theta is the simplest",
+  "decided": "after the test (post-test decision, stated in the thesis)",
+  "range": "80%",
+  "range_quantiles_scaled": {
+    "M": [
+      -0.6689692277646627,
+      0.6499293586899553
+    ],
+    "Q": [
+      -1.154249126808093,
+      1.2063168356502372
+    ]
+  },
+  "test_coverage_pct": 73.6923076923077
+}
