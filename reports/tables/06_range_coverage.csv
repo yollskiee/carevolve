@@ -1,0 +1,6 @@
+origin_month,freq,forecasts,inside_range_pct,mean_width_points
+July,M,116.0,69.8,4.3
+July,Q,144.0,81.2,2.5
+December,M,174.0,69.0,4.0
+December,Q,216.0,74.5,2.0
+all,all,650.0,73.7,3.1

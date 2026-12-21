@@ -1,0 +1,18 @@
+,role,tau,p,Sen slope (points/year),slope_lo,slope_hi,p_adj,trend,share 2015 (%),share 2019 (%),share 2022 (%),share 2025 (%),share 2026 Jan-Jul (%)
+Software Engineer (Java / C++),Software Developer,-0.818,0.0,-1.05,-1.415,-0.745,0.001,falling,19.818,16.506,11.834,8.313,9.677
+Business Applications Developer,Software Developer,-0.091,0.761,-0.058,-0.885,0.659,0.809,no clear trend,19.514,10.818,13.321,15.328,13.856
+Agile Software Developer,Software Developer,0.491,0.041,0.256,0.036,0.476,0.069,no clear trend,7.289,9.091,11.152,9.854,10.191
+Web Developer,Software Developer,-0.673,0.003,-0.428,-0.774,-0.163,0.009,falling,8.96,8.329,8.426,5.758,3.592
+Data Scientist / Machine Learning Engineer,Software Developer,0.782,0.0,0.428,0.25,0.538,0.001,rising,1.215,3.149,3.377,5.718,5.425
+BI & Data Warehouse Developer,Software Developer,0.418,0.087,0.181,-0.011,0.342,0.134,no clear trend,1.443,2.996,3.222,2.758,3.372
+Business Data Analyst,Software Developer,-0.018,1.0,-0.014,-0.248,0.181,1.0,no clear trend,0.987,2.692,1.394,2.23,1.686
+Software & Data Specialist,IT Support and Expertise,0.636,0.006,0.6,0.278,0.908,0.012,rising,5.543,6.653,10.285,12.084,11.95
+Infrastructure & Network Support Specialist,IT Support and Expertise,0.782,0.0,0.434,0.24,0.636,0.001,rising,3.721,5.942,6.939,7.705,7.478
+"IT Security, Risk & Audit Specialist",IT Support and Expertise,0.782,0.0,0.478,0.269,0.636,0.001,rising,2.582,3.86,5.204,8.11,8.138
+Systems Administrator (general),Systems Administrator,-0.527,0.026,-0.123,-0.374,-0.042,0.05,falling,6.454,4.469,3.748,4.947,4.765
+Directory & Virtualisation Administrator,Systems Administrator,0.091,0.761,0.013,-0.111,0.209,0.809,no clear trend,3.265,2.946,3.501,2.393,2.639
+Database Administrator,Systems Administrator,-0.636,0.006,-0.255,-0.428,-0.14,0.012,falling,3.797,1.981,2.014,1.135,1.026
+IT Consultant / Business Analyst,IT Consultant / Business Analyst,0.127,0.648,0.09,-0.529,0.527,0.787,no clear trend,6.91,12.494,10.316,8.029,8.944
+IT Manager,IT Manager,-0.164,0.542,-0.05,-0.235,0.15,0.709,no clear trend,3.341,1.32,1.518,2.96,2.713
+IT Operations Technician,IT Operations,-0.2,0.445,-0.084,-0.354,0.218,0.631,no clear trend,1.367,2.844,1.456,0.527,1.686
+Telecom Network Engineer,Telecom Network Engineer,-0.673,0.003,-0.115,-0.173,-0.071,0.009,falling,2.202,2.285,1.394,1.298,1.686

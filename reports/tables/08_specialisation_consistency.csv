@@ -1,0 +1,7 @@
+split,kept,same specialisation as the full ad % (split roles),baseline: largest specialisation %,exact career top-1 %,exact career top-3 %
+test,30%,56.8,28.7,30.5,53.1
+test,50%,68.1,28.7,39.8,64.2
+test,70%,79.1,28.7,48.7,73.9
+valid,30%,55.6,28.1,30.5,54.4
+valid,50%,69.0,28.1,40.9,65.8
+valid,70%,78.7,28.1,49.9,74.8

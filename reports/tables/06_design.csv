@@ -1,0 +1,7 @@
+stage,origin,models see data up to,forecast months,forecast quarters
+validation (tuning),end of 2020,Dec 2020,Jan 2021 - Dec 2021 (12),Q1-Q4 2021 (4)
+validation (tuning),end of 2021,Dec 2021,Jan 2022 - Dec 2022 (12),Q1-Q4 2022 (4)
+validation (tuning),end of 2022,Dec 2022,Jan 2023 - Dec 2023 (12),Q1-Q4 2023 (4)
+test (used once),end of 2023,Dec 2023,Jan 2024 - Dec 2024 (12),Q1-Q4 2024 (4)
+test (used once),end of 2024,Dec 2024,Jan 2025 - Dec 2025 (12),Q1-Q4 2025 (4)
+test (used once),end of 2025,Dec 2025,Jan 2026 - Jul 2026 (7),Q1-Q2 2026 (2)
