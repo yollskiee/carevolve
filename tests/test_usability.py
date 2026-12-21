@@ -148,6 +148,7 @@ class KitInStep(unittest.TestCase):
         header = (ROOT / "data" / "usability" / "responses_template.csv").read_text().strip().split(",")
         self.assertEqual(header, us.COLUMNS)
 
+    @unittest.skipUnless(PACK.exists(), "the usability kit's documents (future work) are kept outside the shared repo")
     def test_questionnaire_matches_the_script(self):
         pack = PACK.read_text()
         for statement in us.SUS_STATEMENTS:
@@ -163,6 +164,7 @@ class KitInStep(unittest.TestCase):
         for task in us.TASKS:
             self.assertIn(f"**{task.upper()}.**", pack)
 
+    @unittest.skipUnless(GUIDE.exists(), "the usability kit's documents (future work) are kept outside the shared repo")
     def test_guide_matches_the_script(self):
         guide = GUIDE.read_text()
         for rule in us.DECISION_RULES.values():                     # the rules as the script applies them
