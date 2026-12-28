@@ -1,6 +1,6 @@
 """The career report and "Copy my plan" (15 Dec 2026, master prompt improvement 3; RO3).
 
-"Download career report" gives an A4 PDF (src/career_report.py, made in memory) of what the screens show: the
+"Download career report" gives an A4 PDF (carevolve/reporting/career_report.py, made in memory) of what the screens show: the
 student's skills, the top 3 careers with their broad roles and fits, the target career (the one last chosen on My
 skill gaps, else the first career) and its demand, the skills to learn first with their reasons and ties, and the
 saved learning plan with its practice tasks. It sits in the learning plan on My skill gaps and under the career
@@ -18,13 +18,12 @@ import datetime
 import json
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 import common
-from src import app_helpers as ah
-from src import career_report
-from src import learning
-from src import skill_names as sn
+from carevolve import services as ah
+from carevolve.reporting import career_report
+from carevolve.services import learning
+from carevolve.domain import skill_names as sn
 
 FILE_NAME = "carevolve-career-report.pdf"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
@@ -143,7 +142,7 @@ document.getElementById("b").addEventListener("click", async () => {
     "Copying is blocked here: open 'My plan as text' below and select it.";
 });
 </script></body></html>"""
-    components.html(page.replace("/*TEXT*/null", json.dumps(text)), height=68)
+    st.iframe(page.replace("/*TEXT*/null", json.dumps(text)), height=68)
 
 
 def actions(where):

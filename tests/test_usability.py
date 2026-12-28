@@ -18,7 +18,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import usability as us  # noqa: E402
+from carevolve.pipeline import usability as us  # noqa: E402
 
 PACK = ROOT / "docs" / "usability" / "participant_pack.md"
 GUIDE = ROOT / "docs" / "usability" / "researcher_guide.md"

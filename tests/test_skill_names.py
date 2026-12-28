@@ -1,4 +1,4 @@
-"""Recognisable skill names (src/skill_names.py; 15 Dec 2026, master prompt improvement 4).
+"""Recognisable skill names (carevolve/domain/skill_names.py; 15 Dec 2026, master prompt improvement 4).
 
 One display mapping keyed by the skill IDs of the job data. Checks: every key is a real skill; no two of the 436
 skills share a shown name; a tool appears in brackets only when the student's resume named it, never from the broad
@@ -11,9 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import app_helpers as ah  # noqa: E402
-from src import recommend as rec  # noqa: E402
-from src import skill_names as sn  # noqa: E402
+from carevolve import services as ah  # noqa: E402
+from carevolve import engine as rec  # noqa: E402
+from carevolve.domain import skill_names as sn  # noqa: E402
 
 ASSETS = rec.load_app_assets()
 FEATS = ASSETS["features"]

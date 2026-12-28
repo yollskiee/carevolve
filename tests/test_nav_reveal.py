@@ -205,12 +205,12 @@ class TopBar(unittest.TestCase):
                          {"text-decoration-color": "var(--h-lime)"})
         self.assertEqual(rule('[data-testid="stSidebarCollapseButton"] button', CSS)["min-height"], "44px")
         expand = rule('[data-testid="stExpandSidebarButton"]')
-        self.assertEqual((expand["width"], expand["height"]), ("44px", "44px"))
+        self.assertEqual((expand["min-width"], expand["height"]), ("44px", "44px"))   # wider: it says "Menu"
         self.assertIn('[data-testid="stSidebarCollapseButton"] button', MOTION)    # the panel closes after a choice
 
     def test_every_variable_used_is_defined(self):
         """Moving the top bar's variables out of the homepage block once dropped two homepage drawings (the shield
-        before the note and the light waves), whose rules then drew nothing (found in the browser, 16 Dec 2026). Every
+        before the note and light waves that are gone now), whose rules then drew nothing (found in the browser, 16 Dec 2026). Every
         variable the stylesheet uses is defined in it, or set on the element by ui.py (bar widths and colours)."""
         css = re.sub(r"/\*.*?\*/", "", CSS, flags=re.S)
         used = set(re.findall(r"var\(\s*--([\w-]+)", css))
@@ -221,7 +221,6 @@ class TopBar(unittest.TestCase):
             self.assertIn(f"--{name}:", ui)
         home = rule(".stApp:has(.st-key-cv-hero)", HOME_CSS)                # the homepage's own drawings
         self.assertTrue(home["--i-shield"].startswith('url("data:image/svg+xml,'))
-        self.assertTrue(home["--h-waves"].startswith('url("data:image/svg+xml,'))
 
     def test_contrast(self):
         """WCAG AA: the links (4.5:1 as normal text) and the lime underline (3:1, a non-text mark) on the solid bar,

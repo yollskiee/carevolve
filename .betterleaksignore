@@ -1,0 +1,11 @@
+# Placeholder and test passwords, accepted by value (betterleaks fingerprint). A real secret has another value.
+# .env.example
+53dd2fcc38503716307168b957899dc8aa0d014a5cbf5fad1a999f07c4c8bb95
+# .env.example
+e02b86a9a86f46227371a845a5d2faa98c34a05ae2c4c4bda94ad7dd5837ccaf
+# .github/workflows/ci.yml
+e1ba0226a09e2b1f23c5aaea89fbafcbd32ea5ac8c091ac28117f4d0dc50e26c
+# tests/db_tests.sh
+cbc45bfaad99c829f18959cd1e7ba316e0e48b254c21f2b818b0415e510c2a5d
+# tests/resume_fixtures.py
+2bb80d537b1da3e38bd30361aa855686bde0eacd7162fef6a25fe97bf527a25b

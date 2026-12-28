@@ -22,8 +22,8 @@ import streamlit.testing.v1.app_test as app_test_module  # noqa: E402
 from streamlit.runtime.memory_media_file_storage import MemoryMediaFileStorage  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-from src import app_helpers as ah  # noqa: E402
-from src import recommend as rec  # noqa: E402
+from carevolve import services as ah  # noqa: E402
+from carevolve import engine as rec  # noqa: E402
 
 APP = str(ROOT / "app" / "Home.py")
 ASSETS = rec.load_app_assets()
@@ -60,7 +60,7 @@ def studio_send(at, skills):
 def demand_charts(at):
     """Demand charts on a screen: the career charts students can explore (an iframe each, Phase 10) and the small charts."""
     explorers = [f for f in at.get("iframe") if "demand-explorer" in f.proto.srcdoc]
-    return len(explorers) + len(at.get("arrow_vega_lite_chart"))
+    return len(explorers) + len(at.get("vega_lite_chart"))
 
 
 def assert_clean(tc, at):
@@ -159,7 +159,7 @@ class Helpers(unittest.TestCase):
 
     def test_search_name(self):
         """Everyday names where students choose skills (Phase 9 Step 6, case T1-3). Since 15 Dec 2026 (master prompt
-        improvement 4) the recognisable name of src/skill_names.py with examples, e.g. 'Markup languages (e.g. HTML)';
+        improvement 4) the recognisable name of carevolve/domain/skill_names.py with examples, e.g. 'Markup languages (e.g. HTML)';
         before, the ESCO name and the everyday name, 'Use markup languages (HTML)'."""
         self.assertEqual(ah.search_name("use markup languages"), "Markup languages (e.g. HTML)")
         self.assertEqual(ah.search_name("operating systems"), "Operating systems (e.g. Linux, Windows, macOS)")
@@ -444,7 +444,7 @@ class MySkillGapsScreen(unittest.TestCase):
         at = self.open("data")
         self.assertEqual(at.selectbox(key="gap_career").value, "Data Scientist / Machine Learning Engineer")
         self.assertEqual(tab_labels(at), ["Technical & business skills (10)", "Soft skills & languages (5)"])
-        self.assertEqual(len(at.get("arrow_vega_lite_chart")), 15)
+        self.assertEqual(len(at.get("vega_lite_chart")), 15)
         self.assertEqual(len(at.get("progress")), 15)
         self.assertIn("**1. Data models**", [m.value for m in at.markdown])
 
@@ -549,7 +549,7 @@ class AboutScreen(unittest.TestCase):
         assert_clean(self, at)
         self.assertEqual(at.title[0].value, "About")
         self.assertEqual([h.value for h in at.subheader], ["What is Carevolve?", "How it works", "Data sources",
-                                                           "Model performance", "Limitations", "Privacy",
+                                                           "Limitations", "Privacy", "Model performance",
                                                            "Project information", "References"])
         self.assertIn("4.5% to 6.0%", at.info[0].value)                            # Phase 5 Step 6 (DOSM)
         md = " ".join(m.value for m in at.markdown)

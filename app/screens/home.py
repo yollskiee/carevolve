@@ -1,22 +1,24 @@
-"""Screen: Home (Phase 10 redesign, RO3; simplified on 12 Dec 2026).
+"""Screen: Home (Phase 10 redesign, RO3; simplified on 12 Dec 2026; film replaced on 26 Dec 2026).
 
-The welcome page: one headline, one sentence and the two ways in (get started, or try an example student), the four
-screens in a few words, and the facts behind the app, read from the project (number of ads, skills, careers and
-occupations). Methods and test results are on About.
-
-Since 14 Dec 2026 the welcome fills the window from edge to edge. Since 16 Dec 2026 (the user's approved Homepage V3
-design) a 25-second silent film fills it behind the top bar and the text: the student on the right, the left side
-fading into deep forest green behind the headline, light waves under the buttons, and a seek bar, Pause/Play and the
-time along the bottom. During the laptop close-up the film moves to the right of the headline, so the words on the
-laptop stay readable. On a tablet held upright or a phone the text comes first and the whole film below it. The page
-scrolls normally and the sections below rise into view (assets/motion.js, which also plays, pauses and frames the
-film); with reduced motion the film waits on its first frame until the student presses Play.
+The welcome page: one headline, one sentence and the two ways in (get started, or try an example student), beside it
+one real result (the example data science student's best fit, worked out by the app itself), then the screens in a few
+words and the facts behind the app, read from the project. Methods and test results are on About. The sections below
+the welcome rise into view (assets/motion.js).
 """
 import streamlit as st
 
 import common
 import ui
 from common import ah
+
+
+@st.cache_resource(show_spinner=False)
+def example_card():
+    """The example student's best fit. Shared by every visitor: it is the app's own example, not anyone's skills
+    (those stay in the student's own session, see state/results.py)."""
+    a = common.load_assets()
+    skills = list(ah.EXAMPLES[ah.EXAMPLE_KEYS["data"]])
+    return ah.career_cards(common.rec.recommend(skills, a), skills, a)[0]
 
 a = common.load_assets()
 table = common.load_skill_table()
@@ -25,19 +27,24 @@ lk = a["other_jobs"]
 first, last = a["period"]
 
 with st.container(key="cv-hero"):
-    # one heading in two lines ("next step." on its own line); the sentence breaks after "skills" where there is room
-    st.html('<div class="cv-hero-copy"><h1>Find your <em>next step.</em></h1>'
-            '<p><span>Discover careers that match your skills</span> <span>and learn what to develop next.</span></p></div>')
-    with st.container(key="cv-hero-actions", horizontal=True):
-        start = st.button("Get started", type="primary", icon=":material/arrow_forward:", key="home_start")
-        # at once in an empty session; over the student's own skills or plan the dialog asks first (17 Dec 2026)
-        st.button("Try an example", icon=":material/person:", key="home_example",
-                  help=f"See the results of an example {common.EXAMPLE_ON_HOME.lower()}.",
-                  on_click=common.example_pressed, args=(common.EXAMPLE_ON_HOME, "screens/my_careers.py"))
-    st.html('<p class="cv-hero-note">Runs on this computer. Nothing you enter is saved.</p>')
-    # the film last in the page order, so the keyboard reaches the two buttons before the film's controls; theme.css
-    # draws it behind everything else in the welcome (or below the text on a tablet or phone)
-    st.html(ui.hero_film())
+    welcome, example = st.columns([1.35, 1], gap="large", vertical_alignment="center")
+    with welcome:
+        # one heading in two lines ("next step." on its own line); the sentence breaks after "skills" where there is room
+        st.html('<div class="cv-hero-copy"><h1>Find your <em>next step.</em></h1>'
+                '<p><span>Discover careers that match your skills</span> <span>and learn what to develop next.</span></p></div>')
+        with st.container(key="cv-hero-actions", horizontal=True):
+            start = st.button("Get started", type="primary", icon=":material/arrow_forward:", key="home_start")
+            # at once in an empty session; over the student's own skills or plan the dialog asks first (17 Dec 2026)
+            st.button("Try an example", icon=":material/person:", key="home_example",
+                      help=f"See the results of an example {common.EXAMPLE_ON_HOME.lower()}.",
+                      on_click=common.example_pressed, args=(common.EXAMPLE_ON_HOME, "screens/my_careers.py"))
+        st.html('<p class="cv-hero-note">Runs on this computer. Nothing you enter is saved.</p>')
+    with example, st.container(key="cv-hero-example"):
+        name = ah.EXAMPLE_KEYS["data"]
+        card = example_card()
+        st.html(f'<p class="cv-label">Example result · {ui.esc(name.lower())}</p>'
+                + ui.career_card(card, list(card["reasons"]) or [lab for lab, _ in card["asks"]][:2],
+                                 from_reasons=bool(card["reasons"])))
 
 if start:
     st.switch_page("screens/my_skills.py")

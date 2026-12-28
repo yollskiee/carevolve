@@ -1,0 +1,46 @@
+"""Resume import: read a file, then suggest the skills it mentions."""
+from carevolve.domain.resume.matcher import DETERMINERS, VERBS, SkillMatcher, find_skills
+from carevolve.domain.resume.reader import (
+    MAX_BYTES,
+    MAX_PAGES,
+    MAX_PART_BYTES,
+    MIN_TEXT_CHARS,
+    OLE_MAGIC,
+    PDF_MAGIC,
+    ZIP_MAGIC,
+    ResumeError,
+    read_resume,
+    text_lines,
+)
+from carevolve.domain.resume.vocabulary import (
+    ALIASES,
+    CASE_ONLY,
+    COMPANY_NEXT,
+    COMPANY_PREVIOUS,
+    COMPANY_SUFFIX,
+    COMPANY_WORDS,
+    CONTEXT_WORDS,
+    CUE_STOPS,
+    DEGREE_CUES,
+    FUTURE_CUES,
+    HEADINGS,
+    LANGUAGE_WORDS,
+    LEARN_CUES,
+    LEARN_VERBS,
+    NOT_SKILLS,
+    NOT_USED_CUES,
+    OTHER_LANGUAGES,
+    REASONS,
+    SECTION_NAMES,
+    SKIPPED_SECTIONS,
+    SOCIAL_NAMES,
+    STRICT_HEADINGS,
+    TECH_PREVIOUS,
+    TECH_WORDS,
+    VERB_NEXT,
+    VERB_PREVIOUS,
+    VERB_WORDS,
+    other_names,
+)
+
+__all__ = ['MAX_BYTES', 'MAX_PAGES', 'MAX_PART_BYTES', 'MIN_TEXT_CHARS', 'ResumeError', 'PDF_MAGIC', 'ZIP_MAGIC', 'OLE_MAGIC', 'read_resume', 'text_lines', 'ALIASES', 'other_names', 'NOT_SKILLS', 'CONTEXT_WORDS', 'CASE_ONLY', 'VERB_WORDS', 'COMPANY_WORDS', 'TECH_WORDS', 'TECH_PREVIOUS', 'LEARN_CUES', 'FUTURE_CUES', 'LEARN_VERBS', 'NOT_USED_CUES', 'CUE_STOPS', 'VERB_NEXT', 'VERB_PREVIOUS', 'COMPANY_PREVIOUS', 'COMPANY_NEXT', 'COMPANY_SUFFIX', 'SOCIAL_NAMES', 'DEGREE_CUES', 'HEADINGS', 'STRICT_HEADINGS', 'SKIPPED_SECTIONS', 'SECTION_NAMES', 'OTHER_LANGUAGES', 'LANGUAGE_WORDS', 'REASONS', 'VERBS', 'DETERMINERS', 'SkillMatcher', 'find_skills']

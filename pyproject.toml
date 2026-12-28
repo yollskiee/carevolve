@@ -1,0 +1,12 @@
+# Tool settings. Dependencies are pinned in requirements.txt (research and tests) and requirements-app.txt (the app image).
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E9", "F"]           # real errors only; the research code keeps its own style
+
+[tool.ruff.lint.per-file-ignores]
+"tests/manual_checklist.py" = ["F541"]
+"tests/phase9_summary.py" = ["F841"]

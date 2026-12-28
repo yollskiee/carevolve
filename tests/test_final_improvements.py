@@ -10,7 +10,7 @@
 5. "What if I learn this skill?" on My careers compares the app's own engine on copies of the skills.
 
 All checks use the example students (simulated profiles) and pre-set cases; no real students (ERC4). Results are
-compared with direct calls to the engine (src/recommend.py), never with typed numbers, except the two checks the
+compared with direct calls to the engine (carevolve/engine.py), never with typed numbers, except the two checks the
 brief gives (77.7% -> 80.1%; Angular), which are recomputed here and must hold for the saved models.
 
 Run with the other tests:   .venv/bin/python -m unittest discover -s tests
@@ -28,8 +28,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_app import ASSETS, ROOT, ah, assert_clean, home, rec, start, studio_send  # noqa: E402
 from test_resume import add_button, box, boxes  # noqa: E402  (the resume review's tick boxes and Add button)
-from src import learning  # noqa: E402
-from src import skill_names as sn  # noqa: E402
+from carevolve.services import learning  # noqa: E402
+from carevolve.domain import skill_names as sn  # noqa: E402
 
 APP_DIR = ROOT / "app"
 TABLES = ROOT / "reports" / "tables"
@@ -433,16 +433,16 @@ class ProtectWork(unittest.TestCase):
     def test_dismissing_drops_the_request(self):
         """What Escape, the close button and a click outside do (the dialog's on_dismiss), checked in the browser too."""
         sys.path.insert(0, str(APP_DIR))
-        import common
+        from state import confirm
         fake = {"_confirm": {"kind": "clear_all", "page": "My skills"}, "skills": list(CS)}
-        real = common.st.session_state
+        real = confirm.st.session_state
         try:
-            common.st.session_state = fake
-            common._dismissed()
+            confirm.st.session_state = fake
+            confirm._dismissed()
         finally:
-            common.st.session_state = real
+            confirm.st.session_state = real
         self.assertEqual(fake, {"skills": CS})
-        self.assertIn("on_dismiss=_dismissed", (APP_DIR / "common.py").read_text())
+        self.assertIn("on_dismiss=_dismissed", (APP_DIR / "state" / "confirm.py").read_text())
 
     def test_ordinary_edits_never_ask(self):
         at, career, label = with_saved_task()
@@ -471,7 +471,8 @@ class ProtectWork(unittest.TestCase):
         for direct in ("common.set_skills(", "common.clear_all,", "common.clear_plan,", "on_click=common.clear_all)",
                        "on_click=common.clear_plan)", "common.load_example"):
             self.assertNotIn(direct, sources)
-        common_src = (APP_DIR / "common.py").read_text()
+        common_src = "".join(p.read_text() for p in [APP_DIR / "common.py", APP_DIR / "layout.py",
+                                                      *(APP_DIR / "state").glob("*.py")])
         self.assertEqual(len(re.findall(r"on_click=clear_all\b", common_src)), 0)
         self.assertIn("on_click=clear_all_pressed", common_src)
 
@@ -493,7 +494,8 @@ class SixSkillsWording(unittest.TestCase):
         text = " ".join(c.value for c in at.caption)
         self.assertIn(f"**Why 6?** {ah.SIX_SKILLS_TEXT}", text)
         self.assertIn("Finding the specific career within that role is harder: About shows both results.", text)
-        for path in [*APP_DIR.rglob("*.py"), ROOT / "src" / "app_helpers.py", ROOT / "src" / "career_report.py"]:
+        for path in [*APP_DIR.rglob("*.py"), *(ROOT / "carevolve" / "services").glob("*.py"),
+                     ROOT / "carevolve" / "reporting" / "career_report.py"]:
             self.assertNotIn("right career", path.read_text(), path)
 
     def test_about_keeps_role_and_career_apart(self):
@@ -700,7 +702,7 @@ class WhatIfEngine(unittest.TestCase):
 
 class WhatIfScreen(unittest.TestCase):
     def section(self, at):
-        return next(e for e in at.get("status") if e.proto.label == "What if I learn this skill?")
+        return next(e for e in at.expander if e.label == "What if I learn this skill?")
 
     def test_closed_at_first_with_one_sentence_and_no_extra_inference(self):
         calls = []

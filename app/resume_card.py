@@ -1,7 +1,7 @@
 """The "Upload resume" pane on My skills (Phase 10 addition, RO3; simplified on 12 Dec 2026).
 
 Optional, next to the manual picker (the "Select skills | Upload resume" switch on My skills): the student uploads a
-resume (a text-based PDF or a Word .docx file) or pastes its text, reviews the skills src/resume.py finds, shown as
+resume (a text-based PDF or a Word .docx file) or pastes its text, reviews the skills carevolve/domain/resume/ finds, shown as
 chips they can untick or tick, and adds the ones they confirm. They join the student's skills, the one list that the
 skill studio, the "Your skills" box and every results screen use (common.py), so the careers and skill gaps are worked
 out exactly as for skills chosen by hand. Nothing is added before the student presses "Add N new skills"; reruns,
@@ -27,9 +27,9 @@ import streamlit as st
 
 import common
 import ui
-from src import app_helpers as ah
-from src import resume
-from src import skill_names as sn
+from carevolve import services as ah
+from carevolve.domain import resume
+from carevolve.domain import skill_names as sn
 
 NONCE = "_resume_nonce"       # part of the upload and paste boxes' keys: a new number gives empty boxes
 INBOX = "_resume_inbox"       # a file just received by the upload box, read in the same run
@@ -293,7 +293,7 @@ def _review(rv):
     keep = [lab for lab in st.session_state.get(extra_key, rv.get("extra", [])) if lab in options]
     if st.session_state.get(extra_key) != keep:        # also drops a skill the student has added meanwhile
         st.session_state[extra_key] = keep
-    st.multiselect("Add a skill we missed", options, key=extra_key, format_func=ah.search_name,
+    st.multiselect("Add a skill we missed", options, key=extra_key, format_func=ah.search_name, select_all=False,
                    on_change=_remember_extra, args=(rv["id"], extra_key),
                    placeholder="Type a skill, for example Python or teamwork")
     n = len(_chosen(rv))

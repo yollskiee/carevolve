@@ -8,3 +8,7 @@ __pycache__/
 
 # macOS folder files
 .DS_Store
+
+# written by python -m carevolve.pipeline.refresh
+reports/refresh.md
+data/refresh/

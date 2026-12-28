@@ -1,4 +1,4 @@
-"""Learning suggestions (src/learning.py, src/learning_suggestions.json; 15 Dec 2026, master prompt improvement 6).
+"""Learning suggestions (carevolve/services/learning.py, carevolve/services/learning_suggestions.json; 15 Dec 2026, master prompt improvement 6).
 
 A small local file that can be edited: one beginner activity per skill, and a link only where its address and
 content were checked by hand (with the date). Checks: keys are real skill IDs, every entry has an activity, every link
@@ -14,8 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import learning  # noqa: E402
-from src import recommend as rec  # noqa: E402
+from carevolve.services import learning  # noqa: E402
+from carevolve import engine as rec  # noqa: E402
 
 DATA = json.loads(learning.PATH.read_text(encoding="utf-8"))
 IDS = set(rec.load_app_assets()["features"].skill)
@@ -64,7 +64,7 @@ class SuggestionFile(unittest.TestCase):
         self.assertEqual(learning.suggestion("C++")["curated"], "C\\+\\+" in DATA["skills"])
 
     def test_nothing_is_fetched(self):
-        code = (ROOT / "src" / "learning.py").read_text(encoding="utf-8")
+        code = (ROOT / "carevolve" / "services" / "learning.py").read_text(encoding="utf-8")
         self.assertIsNone(re.search(r"^\s*(import|from)\s+(requests|urllib|http|socket)\b", code, re.M))
 
 

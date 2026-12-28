@@ -14,10 +14,10 @@ Two separate actions: "Save to my plan" keeps a skill the student wants to learn
 session; "I have this skill" adds it to the student's skills, so the careers and gaps are worked out again.
 
 15 Dec 2026 (master prompt improvements 2, 4 and 6): the target career shows its broad role and the role's fit
-("Software Developer role · 90% fit"); skills have recognisable names (src/skill_names.py; the job data's name is in
+("Software Developer role · 90% fit"); skills have recognisable names (carevolve/domain/skill_names.py; the job data's name is in
 "Why this skill"); the first three priorities show first, with any skill tied with the third, and the rest behind
 "Show N more"; skills with exactly the same score share a number and say "tied"; "Why this skill" ends with a learning
-suggestion (one beginner activity and, where checked by hand, one free link; src/learning.py), labelled apart from the
+suggestion (one beginner activity and, where checked by hand, one free link; carevolve/services/learning.py), labelled apart from the
 model's evidence; a saved skill's practice task can be marked done for the session, which changes no result.
 """
 import streamlit as st
@@ -26,11 +26,12 @@ import common
 import report
 import ui
 from charts import demand_chart, inline_spec
-from src import app_helpers as ah
-from src import learning
-from src import skill_names as sn
+from carevolve import services as ah
+from carevolve.services import learning
+from carevolve.domain import skill_names as sn
 
 a = common.load_assets()
+fig = common.figures()
 skills = common.skills()
 
 with ui.header("gap", "My skill gaps", "Skills to learn next for your target career, most useful first.",
@@ -76,7 +77,7 @@ def gap_row(kind, it, opt, shown_rank, tied):
             learn_box(learning.suggestion(label, career), row)
             st.html('<p class="cv-why-head">Why this skill <span>· from the job ads and the model</span></p>')
             st.html(ui.evidence(ah.gap_evidence(it, opt, a), it, opt))
-            st.vega_lite_chart(inline_spec(demand_chart(it["demand"], height=64, compact=True)), use_container_width=True)
+            st.vega_lite_chart(inline_spec(demand_chart(it["demand"], height=64, compact=True)), width="stretch")
             st.caption(ah.skill_demand_text(it["demand"]))
 
 
@@ -163,9 +164,8 @@ with main:
     lists = {kind: ah.gap_items(gaps[kind], skills, a) for kind in ah.GAP_LISTS}
     to_learn = [it for items in lists.values() for it in items]
     growing = sum(it["category"] in ("Priority", "Emerging") for it in to_learn)   # the two labels that say "growing"
-    st.html(ui.stats([(f"{len(skills)}", "your skills"), (f"{len(to_learn)}", "skills to learn"),
-                      (f"{growing}", "of them growing in demand"),
-                      (f"{len(common.plan().get(career, []))}", "saved to your plan")], "cv-gap-stats"))
+    st.html(f'<p class="cv-gap-summary"><b>{len(to_learn)}</b> skills to learn, <b>{growing}</b> of them growing in demand. '
+            f'You list {len(skills)} skills; {len(common.plan().get(career, []))} saved to your plan.</p>')
     st.caption(f"From {ah.career_ads(opt['role'], opt['group'], a):,} recent job ads in Luxembourg for this career "
                f"({a['recent'][:4]} to {ah.month_text(a['period'][1])}). Start with the first three: they matter most.")
 
@@ -198,8 +198,9 @@ with st.expander("How to read this page", icon=":material/help:"):
         "which matter only in Luxembourg.\n"
         "- **Order:** how often the career's ads ask for the skill, weighted a little up when it is in demand and "
         "growing, and down when it is in few IT ads or losing ground (weights chosen on 2023 job ads).\n"
-        "- **How well it works:** tested on job ads from 2024 to 2026, the top 10 held 31% of the skills an ad asked "
-        "for that the student lacked (40% when the career was right), against 28% for the most popular skills.\n"
+        f"- **How well it works:** tested on job ads from 2024 to 2026, the top 10 held {fig['gap_recall']:.0f}% of the "
+        f"skills an ad asked for that the student lacked ({fig['gap_recall_right_career']}% when the career was right), "
+        f"against {fig['popular_skills_recall']}% for the most popular skills.\n"
         f"- **Labels:** *in demand* means in at least 3% of all IT job ads from {a['recent'][:4]} to "
         f"{ah.month_text(a['period'][1])}; *growing* or *losing ground* comes from the 2015-2025 trend or the 2027 "
         "projection. Losing ground does not mean unwanted: SQL is losing ground but is still in about 3 in 10 IT ads.\n"

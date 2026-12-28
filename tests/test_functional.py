@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_app import (ASSETS, ROOT, SOFT_ONLY, ah, career_cards_shown, demand_charts, home,  # noqa: E402
                       job_asks_shown, job_cards_shown, rec, start, studio_catalogue, studio_send,
                       tab_labels)  # (the shared set-up of the app tests; it puts the project folder on the path)
-from src import skill_names as sn  # noqa: E402
+from carevolve.domain import skill_names as sn  # noqa: E402
 
 TABLES = ROOT / "reports" / "tables"
 OFFERED = set(ah.skill_table(ASSETS["features"]).label)          # the 436 skills the search box offers
@@ -93,7 +93,7 @@ def gap_lists(at):
 
 
 def shown(labels):
-    """Skill labels as the screens show them (since 15 Dec 2026 the recognisable names of src/skill_names.py, e.g.
+    """Skill labels as the screens show them (since 15 Dec 2026 the recognisable names of carevolve/domain/skill_names.py, e.g.
     'Python' for 'Python (computer programming)'; before, the ESCO label with a capital first letter)."""
     return [sn.name(s) for s in labels]
 
@@ -631,7 +631,7 @@ def _():
     at = go(start(), "About")
     heads = [h.value for h in at.subheader]
     text = " ".join(m.value for m in at.markdown)
-    ok = (heads == ["What is Carevolve?", "How it works", "Data sources", "Model performance", "Limitations", "Privacy",
+    ok = (heads == ["What is Carevolve?", "How it works", "Data sources", "Limitations", "Privacy", "Model performance",
                     "Project information", "References"] and any("4.5% to 6.0%" in i for i in infos(at))
           and "92%" in text and "74%" in text and "nothing is sent anywhere" in text)
     return f"sections: {', '.join(heads)}", ok and not problems(at)
@@ -682,12 +682,8 @@ def _():
     cfg = (ROOT / ".streamlit" / "config.toml").read_text()
     local = bool(re.search(r'^\s*address\s*=\s*"localhost"', cfg, re.M))
     nostats = bool(re.search(r"^\s*gatherUsageStats\s*=\s*false", cfg, re.M))
-    code = [ROOT / "app" / "Home.py", ROOT / "app" / "common.py", ROOT / "app" / "charts.py", ROOT / "app" / "ui.py",
-            ROOT / "src" / "app_helpers.py", ROOT / "app" / "resume_card.py", ROOT / "src" / "resume.py",
-            # added 15 Dec 2026: the career report, skill names and learning suggestions
-            ROOT / "app" / "report.py", ROOT / "src" / "report_pdf.py", ROOT / "src" / "career_report.py",
-            ROOT / "src" / "skill_names.py", ROOT / "src" / "learning.py",
-            *sorted((ROOT / "app" / "screens").glob("*.py"))]
+    code = [*sorted((ROOT / "app").rglob("*.py")),
+            *[p for d in ("services", "domain", "reporting") for p in sorted((ROOT / "carevolve" / d).rglob("*.py"))]]
     writes = re.compile(r"open\([^)]*['\"][wa]b?['\"]|\.to_(csv|parquet|excel|pickle)\(|\.write_(text|bytes)\(|"
                         r"(json|pickle|joblib)\.dump\(|^\s*(import|from)\s+(requests|urllib|http|socket)\b", re.M)
     found = [f"{p.name}" for p in code if writes.search(p.read_text())]

@@ -6,8 +6,6 @@ and the tests read exactly as before; this module adds the visual layer around t
 
 - inject()          the theme (assets/theme.css) and the homepage motion (assets/motion.js, installed once in the page)
 - header()          a screen's compact header: step, title, one line, and room on the right for a secondary action
-- hero_film()       the homepage's 25-second film behind the welcome, with its seek bar, Pause/Play button and time
-                    (app/media; played, paused, framed and swapped to MP4 by motion.js)
 - stats()           a row of compact number cards (only numbers the data or the saved test results give)
 - career_card(), job_card_head(), job_card_skills(), journey()   the cards of My careers, Jobs beyond IT and About
 - demand_explorer() the career demand chart students can explore year by year (mouse, touch or keyboard)
@@ -15,7 +13,7 @@ and the tests read exactly as before; this module adds the visual layer around t
 - small HTML builders for meters, chips, the skill mix, the skills table and the evidence views
 
 Nothing here talks to the internet or writes files: images are served from app/static by this computer
-(server.enableStaticServing), the homepage film from app/media by Streamlit's media route, and the fonts are the
+(server.enableStaticServing), and the fonts are the
 computer's own.
 """
 import html
@@ -26,10 +24,9 @@ from pathlib import Path
 
 import streamlit as st
 import streamlit.components.v1 as components
-from streamlit import runtime
 
-from src import app_helpers as ah
-from src import skill_names as sn
+from carevolve import services as ah
+from carevolve.domain import skill_names as sn
 
 APP_DIR = Path(__file__).resolve().parent
 ASSETS = APP_DIR / "assets"
@@ -57,10 +54,12 @@ def _asset(name):
 def inject():
     """Theme and motion, once per run (the motion script installs itself in the page only once)."""
     st.html(f"<style>{_asset('theme.css')}</style>")
-    loader = ("<script>(function(){var W=window.parent;if(W.__cvMotion&&W.__cvMotion.version>=9){W.__cvMotion.queue();return;}"
+    code = json.dumps(_asset("motion.js")).replace("<", "\\u003c")   # or st.html's sanitizer drops the script
+    loader = ("<script>(function(){var W=window.parent;if(W.__cvMotion&&W.__cvMotion.version>=10){W.__cvMotion.queue();return;}"
               "var old=W.document.getElementById('cv-motion');if(old)old.remove();var s=W.document.createElement('script');"
-              f"s.id='cv-motion';s.textContent={json.dumps(_asset('motion.js'))};W.document.head.appendChild(s);}})();</script>")
-    components.html(loader, height=0)
+              f"s.id='cv-motion';s.textContent={code};W.document.head.appendChild(s);}})();</script>")
+    with st.container(key="cv-motion-slot"):          # theme.css keeps the slot from taking any room
+        st.html(loader, unsafe_allow_javascript=True)    # our own file, no text from anyone
 
 
 # ---------------------------------------------------------------- page header
@@ -86,72 +85,6 @@ def header(page, title, text=None, step=None, image=None):
 
 def section(title, text=None):
     return (f'<div class="cv-section-head"><h2>{esc(title)}</h2>' + (f"<p>{esc(text)}</p>" if text else "") + "</div>")
-
-
-# ---------------------------------------------------------------- the homepage film (V2 15 Dec 2026, V3 16 Dec 2026)
-# A silent 25-second film, 1280 x 720 at 24 fps, from the user's approved V3 design package (copied unchanged): AV1 in
-# WebM (smaller) for browsers that can play it, H.264 in MP4 for the others, and its opening frame as the poster. It
-# fills the welcome behind the text. The story is illustrative: the laptop is a Carevolve demo, and the graduation and
-# the office in Kuala Lumpur are one possible future, not a prediction.
-FILM_DIR = APP_DIR / "media"
-FILM_NAME = "carevolve-hero-v3"
-FILM_FILES = {"webm": "video/webm", "mp4": "video/mp4", "jpg": "image/jpeg"}
-FILM_SECONDS = 25          # its length, shown before the browser has read it from the file (motion.js then uses the file's)
-FILM_LABEL = ("Video, no sound: a student's journey, from a lecture and the library, where a Carevolve demo suggests "
-              "a data career and a skill to learn, to a study group, graduation and later a presentation in an office "
-              "in Kuala Lumpur, one possible future.")
-
-
-def _film_url(ext):
-    """The film's address on Streamlit's media route (/media/<id>.<ext>), written relative like static().
-
-    The static route sends .webm and .mp4 files as text/plain (Streamlit allows only images, fonts and a few other
-    types there), and the component route ignores byte ranges (it always sends the whole file), which Safari needs for
-    video. The media route, the one st.video uses, sends video/webm, video/mp4 and image/jpeg and answers byte ranges.
-    The address is a hash of the file, so it is the same on every run and in every session (the browser keeps what it
-    has loaded); Streamlit forgets the file once no session's last run asked for it, and the next run of Home adds it
-    again.
-    """
-    path = FILM_DIR / f"{FILM_NAME}.{ext}"
-    return runtime.get_instance().media_file_mgr.add(str(path), FILM_FILES[ext], f"cv-film-{ext}").lstrip("/")
-
-
-def clock(seconds):
-    """Seconds as the film's zero-padded time, e.g. 5 -> '00:05'."""
-    s = max(0, int(seconds))
-    return f"{s // 60:02d}:{s % 60:02d}"
-
-
-def hero_film():
-    """The homepage film, in layers that do not depend on each other (16 Dec 2026, Homepage V3):
-
-    - the stage: the film's frame (always the whole 16:9 picture, never stretched) and the gradient over it that keeps
-      the text readable; theme.css sizes the frame to fill the welcome and, for the laptop close-up, fits it to the
-      right of the headline (data-scene="insert", set by motion.js from the film's time)
-    - the light waves under the buttons (decoration, hidden from screen readers)
-    - the controls: a seek bar (a labelled range control), Pause/Play and the time, hidden until motion.js has the film,
-      and again if neither file plays
-
-    A poster is shown at once; motion.js plays the video (muted, inline, looping) once it has chosen the WebM or the
-    MP4, pauses it off screen or in a hidden tab, and starts it only on request with reduced motion or when the browser
-    blocks autoplay. Without the script the poster and the text stay. The video has no controls of its own, so it is not
-    in the keyboard order."""
-    url = {ext: _film_url(ext) for ext in FILM_FILES}
-    total = clock(FILM_SECONDS)
-    return ('<figure class="cv-film" data-state="poster" data-scene="" data-duration="' + str(FILM_SECONDS) + '">'
-            '<div class="cv-film-stage"><div class="cv-film-frame">'
-            '<video class="cv-film-video" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback '
-            f'width="1280" height="720" poster="{esc(url["jpg"])}" data-webm="{esc(url["webm"])}" data-mp4="{esc(url["mp4"])}" '
-            f'aria-label="{esc(FILM_LABEL)}"></video></div>'
-            '<div class="cv-film-scrim" aria-hidden="true"></div></div>'
-            '<div class="cv-film-waves" aria-hidden="true"></div>'
-            '<div class="cv-film-bar" hidden>'
-            f'<input type="range" class="cv-film-seek" min="0" max="{FILM_SECONDS}" step="any" value="0" '
-            f'aria-label="Video position" aria-valuetext="0 seconds of {FILM_SECONDS}">'
-            '<button type="button" class="cv-film-toggle" aria-label="Pause the video">'
-            '<span class="ico" aria-hidden="true"></span></button>'
-            f'<span class="cv-film-time" aria-hidden="true"><span class="now">00:00</span> / '
-            f'<span class="dur">{total}</span></span></div></figure>')
 
 
 # ---------------------------------------------------------------- small pieces
@@ -210,7 +143,7 @@ def demand_explorer(d, career, figures):
     data = {"series": ah.chart_series(d), "career": career, "observed": ah.OBSERVED_COLOUR, "projected": ah.PROJECTED_COLOUR,
             "range": figures["range"], "method": figures["method"]}
     page = _asset("demand_explorer.html").replace("/*DATA*/null", json.dumps(data))
-    components.html(page, height=EXPLORER_HEIGHT)
+    st.iframe(page, height=EXPLORER_HEIGHT)
 
 
 # ---------------------------------------------------------------- My careers
@@ -243,14 +176,17 @@ def career_card(c, backing, from_reasons=True):
                   '<span>No 2027 projection for a whole role</span></p>')
     chips = "".join(chip(sn.name(s)) for s in backing[:3])
     label = "Your skills that raised this fit most" if from_reasons else "Its ads ask for your"
+    # the fit belongs to the role above; the career is named under it (UI review, finding 1)
+    under = "No narrower career for these skills" if c["group"] < 0 else "Closest career in this role"
+    named = f'<p class="cv-label cv-under">{under}</p><h3>{esc(c["career"])}</h3>'
     best = '<span class="best">Best fit</span>' if c["rank"] == 1 else ""
     return (f'<article class="cv-rank{" first" if c["rank"] == 1 else ""}" data-rank="{c["rank"]}" data-name="{esc(c["career"])}" '
             f'data-role="{"" if whole else esc(c["role"])}" data-fit="{esc(fit)}">'
             f'<div class="cv-rank-top"><span class="num">{c["rank"]}</span>{best}</div>'
-            f'<h3>{esc(c["career"])}</h3>'
             f'<p class="cv-fitline"><span class="role">{esc(c["role"])} role</span><span class="sep" aria-hidden="true">·</span>'
             f'<span class="score"><b>{esc(fit)}</b> fit</span></p>'
             f'{meter(c["probability"], ah.fit_text(c["role"], c["probability"]))}{fit_help(c["role"], c["probability"])}'
+            f'{named}'
             f'<div class="cv-demand">{demand}</div>'
             f'<p class="cv-label">{label}</p><div class="cv-chips">{chips or "–"}</div></article>')
 

@@ -1,0 +1,13 @@
+**
+!requirements-app.lock
+!carevolve
+!app
+!db
+!data
+!models
+!reports/tables
+!.streamlit
+**/__pycache__
+**/*.env
+**/.DS_Store
+data/refresh

@@ -15,8 +15,8 @@ sys.path.insert(0, str(ROOT / "tests"))
 sys.path.insert(0, str(ROOT / "app"))
 
 import resume_fixtures as fx  # noqa: E402
-from src import career_report, report_pdf  # noqa: E402
-from src import skill_names as sn  # noqa: E402
+from carevolve.reporting import career_report, pdf as report_pdf  # noqa: E402
+from carevolve.domain import skill_names as sn  # noqa: E402
 from test_app import ah, career_cards_shown, home, pdf_text, report_bytes, start  # noqa: E402
 
 try:
@@ -239,14 +239,14 @@ class Sessions(unittest.TestCase):
         self.assertIn("Telecom Network Engineer", careers_b)
 
     def test_results_are_not_cached_across_sessions(self):
-        code = (ROOT / "app" / "common.py").read_text(encoding="utf-8")
+        code = "".join(p.read_text(encoding="utf-8") for p in [ROOT / "app" / "common.py", *(ROOT / "app" / "state").glob("*.py")])
         self.assertIsNone(re.search(r"^\s*@st\.cache_data|st\.cache_data\(", code, re.M))   # used nowhere (named in a note)
         for name in ("report.py",):
             text = (ROOT / "app" / name).read_text(encoding="utf-8")
             self.assertIsNone(re.search(r"open\([^)]*['\"][wa]b?['\"]|\.write_(text|bytes)\(|st\.cache_data|"
                                         r"^\s*(import|from)\s+(requests|urllib|http|socket|tempfile)\b|\bprint\(", text, re.M))
-        for name in ("report_pdf.py", "career_report.py"):
-            text = (ROOT / "src" / name).read_text(encoding="utf-8")
+        for name in ("pdf.py", "career_report.py"):
+            text = (ROOT / "carevolve" / "reporting" / name).read_text(encoding="utf-8")
             # nothing written to a file (the logo is only read, into memory), sent out or printed to the log
             self.assertIsNone(re.search(r"open\([^)]*['\"][wax]b?\+?['\"]|\.write_(text|bytes)\(|\.save\(|"
                                         r"^\s*(import|from)\s+(requests|urllib|http|socket|tempfile)\b|\bprint\(",

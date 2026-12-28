@@ -33,7 +33,7 @@ cases are unchanged. Updated on 17 Dec 2026 for the final improvements (docs/car
 'Broad IT role' figure; section K (MT-63 to MT-72) checks the new features: the dialog that asks before work is
 thrown away (Cancel, Escape, a click outside, confirm), the two clear actions, the session note of the learning plan,
 the wording of 'Why 6 skills?', the search hint on a phone, and 'What if I learn this skill?'. Values were read off
-the app's own functions (src/app_helpers.py) and match tests/test_final_improvements.py; the careers, fits and skill
+the app's own functions (carevolve/services/) and match tests/test_final_improvements.py; the careers, fits and skill
 lists did not change. If the app or its models change, run the automated tests again and update the values here.
 
 Writes two copies of the same checklist:

@@ -22,9 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
 
-from src import app_helpers as ah  # noqa: E402
-from src import recommend as rec  # noqa: E402
-from src import roles as rl  # noqa: E402
+from carevolve import services as ah  # noqa: E402
+from carevolve import engine as rec  # noqa: E402
+from carevolve import role_model as rl  # noqa: E402
 
 TABLES = ROOT / "reports" / "tables"
 SHOTS = ROOT / "reports" / "app_screenshots" / "final"
@@ -158,7 +158,7 @@ def main():
         f"before an example or a clear action throws away the student's skills, plan or progress, and 'What if I learn "
         f"this skill?', which compares the role fits now and with one more skill (the same engine on a copy of the "
         f"skills; nothing saved, no result changed).",
-        "Streamlit app on the Phase 8 engine (src/recommend.py); helpers in src/app_helpers.py", "app/", "1-4")
+        "Streamlit app on the Phase 8 engine (carevolve/engine.py); helpers in carevolve/services/", "app/", "1-4")
     add("What the screens show",
         f"Careers: the specific career first, its role and fit, its Malaysian job group (MASCO 2020 name), the reasons, "
         f"and its share of IT ads 2015-2025 with the 2027 projection (Theta, likely range). Skill gaps: share of the "
@@ -334,8 +334,8 @@ def main():
            "## Limitations to report", ""]
     md += [f"- {x}" for x in limits]
     md += ["", "## Files", "",
-           "- App: `app/` (run `.venv/bin/python -m streamlit run app/Home.py`), helpers `src/app_helpers.py`; resume "
-           "import `app/resume_card.py` and `src/resume.py`.",
+           "- App: `app/` (run `.venv/bin/python -m streamlit run app/Home.py`), helpers `carevolve/services/`; resume "
+           "import `app/resume_card.py` and `carevolve/domain/resume/`.",
            "- Tests: `tests/test_app.py`, `tests/test_functional.py`, `tests/test_simulated_profiles.py`, `tests/test_redesign.py`, "
            f"`tests/test_resume.py` ({n_tests} tests with `tests/test_usability.py`, the future-work kit); fictional "
            "sample resumes in `tests/fixtures/resumes/` (from `tests/resume_fixtures.py`).",

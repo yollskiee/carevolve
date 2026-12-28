@@ -1,0 +1,64 @@
+# Carevolve on this computer: browser -> app (Streamlit) -> db (PostgreSQL).
+#   cp .env.example .env   (set two passwords)
+#   docker compose up --build
+# then open http://localhost:8501
+name: carevolve
+
+x-hardening: &hardening
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  db:
+    image: postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
+    environment:
+      POSTGRES_DB: carevolve
+      POSTGRES_USER: carevolve_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?set DB_OWNER_PASSWORD in .env}
+    volumes: [dbdata:/var/lib/postgresql]
+    networks: [data]        # not published to the computer: only the containers reach it
+    healthcheck:
+      # -h: the first start runs a temporary server on a socket only; wait for the real one
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "carevolve_owner", "-d", "carevolve"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  seed:
+    <<: *hardening
+    build: {context: ., target: seed}
+    environment:
+      PGHOST: db
+      PGDATABASE: carevolve
+      PGUSER: carevolve_owner
+      PGPASSWORD: ${DB_OWNER_PASSWORD}
+      APP_DB_PASSWORD: ${DB_APP_PASSWORD:?set DB_APP_PASSWORD in .env}
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [data]
+
+  app:
+    <<: *hardening
+    build: {context: ., target: app}
+    environment:
+      CAREVOLVE_DATA_SOURCE: db
+      PGHOST: db
+      PGDATABASE: carevolve
+      PGUSER: carevolve_app          # can only read
+      PGPASSWORD: ${DB_APP_PASSWORD}
+      HOME: /tmp
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      seed: {condition: service_completed_successfully}
+    networks: [data, web]
+    restart: unless-stopped
+
+networks:
+  data: {internal: true}
+  web: {}
+
+volumes:
+  dbdata:

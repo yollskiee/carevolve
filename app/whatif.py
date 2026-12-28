@@ -15,10 +15,11 @@ import streamlit as st
 
 import common
 import ui
-from src import app_helpers as ah
+from carevolve import services as ah
+from state.keys import WHATIF_KEY
 
 SKILL = "whatif_skill"     # the skill chosen (a selectbox; Streamlit forgets it when the student leaves the screen)
-RESULT = "_whatif"         # {"profile": skills as a sorted tuple, "skill": label, "res": ... or "error": True}
+RESULT = WHATIF_KEY        # {"profile": skills as a sorted tuple, "skill": label, "res": ... or "error": True}
 INTRO = "See how adding one skill could change your estimated role fit. Your profile stays the same."
 CAUTION = ("This compares two model estimates. A higher fit does not guarantee a job, and it does not show that "
            "learning the skill would lead to one. The 7 role fits share 100%, so when one rises others fall. The "

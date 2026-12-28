@@ -7,6 +7,8 @@ students, the skills found in the resume (label, ID, ticked or not and why), the
 17 careers (label, ID, score, share of the career's ads, market category, with ties marked) and the jobs beyond IT.
 tests/test_baseline.py compares the engine's answers with this file, so a change to the screens can never change
 a result unnoticed. The file is written once, before the changes; do not rewrite it to make a test pass.
+One agreed change (28 Dec 2026): skills with equal scores now keep the skill table's order, because their order
+depended on the processor. Only the gap lists that this reordered were updated; every score is as before.
 """
 import json
 import sys
@@ -15,9 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src import app_helpers as ah  # noqa: E402
-from src import recommend as rec  # noqa: E402
-from src import resume  # noqa: E402
+from carevolve import services as ah  # noqa: E402
+from carevolve import engine as rec  # noqa: E402
+from carevolve.domain import resume  # noqa: E402
 
 OUT = ROOT / "tests" / "fixtures" / "baseline_outputs.json"
 

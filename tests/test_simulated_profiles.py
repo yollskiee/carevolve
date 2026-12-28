@@ -33,7 +33,7 @@ from test_functional import (ASSETS, IN_DEMAND, OFFERED, PERSONAS, ROOT, SOFT_ON
                              captions, chosen, demand_charts, example, fits, gap_lists, go, infos, job_asks_shown,
                              known_and_implied, problems, shown, start, studio_catalogue, studio_send, tab_labels, title,
                              yes)
-from src import skill_names as sn  # noqa: E402
+from carevolve.domain import skill_names as sn  # noqa: E402
 
 PROCESSED = ROOT / "data" / "processed"
 OUTLOOK = pd.read_parquet(PROCESSED / "07_specialisation_outlook.parquet")   # Phase 7 Step 7: trend and 2027 outlook per career
@@ -69,12 +69,13 @@ def names(labels):
 def search_box(text):
     """The skills the search box offers when a student types `text`.
 
-    Streamlit 1.50 keeps an option when every typed character appears in its shown name in the same order, ignoring
+    Streamlit (1.50, and 1.69 with its default "fuzzy" filter) keeps an option when every typed character appears in its shown name in the same order, ignoring
     case (hasMatch in its fuzzyFilterSelectOptions). The shown name is ah.search_name: the skill's name plus, for a few
     skills, an everyday name in brackets (since 15 Dec 2026 the recognisable name with examples, e.g. 'Markup
     languages (e.g. HTML)'). The rule is done again here because AppTest cannot type into the box; on
     10 Dec 2026, before and after the everyday names were added, the box in Chrome offered exactly these skills for
     every name in EVERYDAY and for 'network' (Chrome lists the best matches first; here they are in alphabetical order).
+    Checked again on 26 December 2026 with 1.69 in headless Chromium: the same skills for all of these.
     """
     def has(query, name):
         query, name, pos = query.lower(), name.lower(), 0
@@ -121,7 +122,7 @@ FIXED = {
             "prototype of user experience solutions and Express yourself creatively, because the app showed only the "
             "ESCO skill names (screenshot reports/app_screenshots/09_step6_search_html_before_fix.png). Fixed the same "
             "day: where students choose skills, 4 skills now show an everyday name in brackets (EVERYDAY_NAMES in "
-            "src/app_helpers.py); the skills and the results are unchanged. Run again after the fix: pass.",
+            "carevolve/services/); the skills and the results are unchanged. Run again after the fix: pass.",
 }
 
 
@@ -194,7 +195,7 @@ def _():
         else:
             missing.append(f"{word} (offers {', '.join(offered) if offered else 'nothing'}; the app's name is "
                            f"'{ah.search_name(label)}')")
-    ok = not missing and streamlit.__version__.startswith("1.50")
+    ok = not missing and streamlit.__version__.startswith("1.69")
     return (f"found {len(found)} of {len(EVERYDAY)}: {'; '.join(found)}. Not found: {'; '.join(missing) or 'none'}. "
             f"Also, 'network' offers: {', '.join(search_box('network'))}. Streamlit {streamlit.__version__}."), ok
 

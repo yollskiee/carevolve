@@ -26,7 +26,8 @@ pages = [
     st.Page("screens/my_skills.py", title="My skills", icon=":material/checklist:"),
     st.Page("screens/my_careers.py", title="My careers", icon=":material/work:"),
     st.Page("screens/my_skill_gaps.py", title="My skill gaps", icon=":material/trending_up:"),
-    st.Page("screens/other_jobs.py", title="Jobs beyond IT", icon=":material/travel_explore:"),
+    st.Page("screens/other_jobs.py", title="Jobs beyond IT", icon=":material/travel_explore:",
+            visibility="hidden"),     # reached from My skill gaps and Home (UI review, finding 8)
     st.Page("screens/about.py", title="About", icon=":material/info:"),
 ]
 # The full logo in the top bar on every screen (given a second, small icon image, Streamlit shows only that icon
@@ -35,7 +36,8 @@ st.logo(str(APP_DIR / "static" / "logo.png"), size="large")
 page = st.navigation(pages, position="top")
 # Streamlit puts a loading message where it is needed only on the first run (models not yet loaded): in a fixed
 # slot of its own, so the elements after it keep their place and the page is updated, not rebuilt, on each run.
-with st.container():
+common.drop_stale_results()
+with st.container(), common.database_errors():
     common.load_assets()
 common.consume_studio()        # a change made in the skill studio, before anything is drawn
 common.on_screen(page.title)   # a request to confirm made on another screen is dropped (17 Dec 2026)
@@ -44,6 +46,7 @@ common.go_on()                 # after "Try an example" on the homepage: open My
 ui.inject()
 common.show_flash()
 common.confirm_pending()       # the dialog that asks before work is thrown away, while a request waits
-page.run()
+with common.database_errors():
+    page.run()
 if page.title != "Home":       # the homepage is the full-screen welcome; the other screens end with the data note
     common.footer()

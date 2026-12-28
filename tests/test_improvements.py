@@ -18,8 +18,8 @@ sys.path.insert(0, str(ROOT / "tests"))
 sys.path.insert(0, str(ROOT / "app"))
 
 import resume_fixtures as fx  # noqa: E402
-from src import learning  # noqa: E402
-from src import skill_names as sn  # noqa: E402
+from carevolve.services import learning  # noqa: E402
+from carevolve.domain import skill_names as sn  # noqa: E402
 from test_app import (ASSETS, ah, assert_clean, career_cards_shown, home, html_bodies, rec,  # noqa: E402
                       start)
 from test_resume import (ABOUT, CAREERS, GAPS, JOBS, add_button, boxes, needs_pdf, paste,  # noqa: E402

@@ -12,7 +12,7 @@ example student is a secondary action next to the switch.
 Both panes are always drawn and the one not chosen is hidden by the page's style: switching keeps the studio's search
 text and filters, and a file received or a review waiting is handled whichever pane is shown.
 
-15 Dec 2026 (master prompt improvements 4 and 5): skills have recognisable names (src/skill_names.py), with the job
+15 Dec 2026 (master prompt improvements 4 and 5): skills have recognisable names (carevolve/domain/skill_names.py), with the job
 data's names listed under "Why 6 skills?"; after a resume import, "See my careers" shows once per screen size (in the
 resume pane on a phone, in the profile panel on a wider screen).
 """
@@ -84,7 +84,7 @@ with profile:
             st.multiselect(
                 "Your skills",
                 ah.picker_options(table),
-                format_func=ah.search_name,          # everyday names in brackets, e.g. Use markup languages (HTML)
+                format_func=ah.search_name, select_all=False,          # everyday names in brackets, e.g. Use markup languages (HTML)
                 key=common.PICKER_KEY,
                 on_change=common.picker_changed,
                 placeholder="Type to add a skill",

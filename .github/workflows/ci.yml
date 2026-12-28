@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0              # the secret scan reads the whole history
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          python-version: "3.12"
+      - run: uv venv .venv && uv pip install --python .venv/bin/python --require-hashes -r requirements.lock
+      - run: .venv/bin/ruff check .
+      - run: .venv/bin/python -m unittest discover -s tests
+      - name: Database matches the files
+        run: sh tests/db_tests.sh
+      - name: Containers build and start
+        run: |
+          printf 'DB_OWNER_PASSWORD=%s\nDB_APP_PASSWORD=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 24)" > .env
+          docker compose up --build --detach --wait app
+      - name: Security scans
+        run: sh tests/scan.sh
+      - if: failure()
+        run: docker compose logs

@@ -2415,15 +2415,15 @@
         "category": "Niche"
        },
        {
-        "label": "use microsoft office",
-        "id": "use microsoft office",
+        "label": "logistics",
+        "id": "logistics",
         "score": 0.1463414764404297,
         "share": 14.634147644042969,
         "category": "Core"
        },
        {
-        "label": "logistics",
-        "id": "logistics",
+        "label": "use microsoft office",
+        "id": "use microsoft office",
         "score": 0.1463414764404297,
         "share": 14.634147644042969,
         "category": "Core"
@@ -4866,15 +4866,15 @@
         "category": "Niche"
        },
        {
-        "label": "use microsoft office",
-        "id": "use microsoft office",
+        "label": "logistics",
+        "id": "logistics",
         "score": 0.1463414764404297,
         "share": 14.634147644042969,
         "category": "Core"
        },
        {
-        "label": "logistics",
-        "id": "logistics",
+        "label": "use microsoft office",
+        "id": "use microsoft office",
         "score": 0.1463414764404297,
         "share": 14.634147644042969,
         "category": "Core"
@@ -7286,15 +7286,15 @@
         "category": "Niche"
        },
        {
-        "label": "use microsoft office",
-        "id": "use microsoft office",
+        "label": "logistics",
+        "id": "logistics",
         "score": 0.1463414764404297,
         "share": 14.634147644042969,
         "category": "Core"
        },
        {
-        "label": "logistics",
-        "id": "logistics",
+        "label": "use microsoft office",
+        "id": "use microsoft office",
         "score": 0.1463414764404297,
         "share": 14.634147644042969,
         "category": "Core"
@@ -7608,15 +7608,15 @@
         "category": "Niche"
        },
        {
-        "label": "use microsoft office",
-        "id": "use microsoft office",
+        "label": "logistics",
+        "id": "logistics",
         "score": 0.1463414764404297,
         "share": 14.634147644042969,
         "category": "Core"
        },
        {
-        "label": "logistics",
-        "id": "logistics",
+        "label": "use microsoft office",
+        "id": "use microsoft office",
         "score": 0.1463414764404297,
         "share": 14.634147644042969,
         "category": "Core"
@@ -8108,15 +8108,15 @@
         "category": "Priority"
        },
        {
-        "label": "risk management",
-        "id": "risk management",
+        "label": "Agile project management",
+        "id": "Agile project management",
         "score": 0.09523809432983399,
         "share": 9.523809432983398,
         "category": "Core"
        },
        {
-        "label": "Agile project management",
-        "id": "Agile project management",
+        "label": "risk management",
+        "id": "risk management",
         "score": 0.09523809432983399,
         "share": 9.523809432983398,
         "category": "Core"
@@ -9730,15 +9730,15 @@
         "category": "Niche"
        },
        {
-        "label": "use microsoft office",
-        "id": "use microsoft office",
+        "label": "logistics",
+        "id": "logistics",
         "score": 0.1463414764404297,
         "share": 14.634147644042969,
         "category": "Core"
        },
        {
-        "label": "logistics",
-        "id": "logistics",
+        "label": "use microsoft office",
+        "id": "use microsoft office",
         "score": 0.1463414764404297,
         "share": 14.634147644042969,
         "category": "Core"
@@ -10573,8 +10573,8 @@
         "category": "Priority"
        },
        {
-        "label": "risk management",
-        "id": "risk management",
+        "label": "Agile project management",
+        "id": "Agile project management",
         "score": 0.09523809432983399,
         "share": 9.523809432983398,
         "category": "Core"
@@ -12211,8 +12211,8 @@
         "category": "Priority"
        },
        {
-        "label": "sales activities",
-        "id": "sales activities",
+        "label": "customer service",
+        "id": "customer service",
         "score": 0.13414634704589845,
         "share": 13.414634704589844,
         "category": "Core"

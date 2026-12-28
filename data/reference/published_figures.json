@@ -1,0 +1,31 @@
+{
+  "_about": "Results quoted on the screens that no saved model file or table holds. _reported_in names the notebook output that states each one; tests/test_datastore.py checks they still agree.",
+  "popular_skills_recall": 28,
+  "gap_recall_right_career": 40,
+  "other_jobs_top3": "33-48",
+  "other_jobs_baseline": 19,
+  "role_calibration_points": 3,
+  "ai_ads_outside_it": 52,
+  "data_ads_outside_it": 75,
+  "ict_share_malaysia": [
+    "4.5",
+    "6.0"
+  ],
+  "ict_share_luxembourg": [
+    "6.6",
+    "6.0"
+  ],
+  "_reported_in": {
+    "08_recommender": [
+      "recall@10 is **{gap_recall_right_career}%** and NDCG 36, against {popular_skills_recall}% and 21",
+      "true occupation in the top 3 33/39/48% vs {other_jobs_baseline}% for the most common occupations"
+    ],
+    "07_role_model": [
+      "calibration error 0.0{role_calibration_points} vs"
+    ],
+    "05_trends": [
+      "{ai_ads_outside_it}% of AI ads and {data_ads_outside_it}% of data ads are outside IT",
+      "({ict_share_malaysia[0]}% -> {ict_share_malaysia[1]}%) and fell in Luxembourg ({ict_share_luxembourg[0]}% -> {ict_share_luxembourg[1]}%)"
+    ]
+  }
+}

@@ -1,7 +1,8 @@
 # Carevolve: Python packages, pinned to the versions used for the final runs
 # (Phase 10, 11 December 2026: notebooks 03-08, the app and its tests, on Python 3.12.16, macOS;
 #  the same results were first made on Python 3.9.6, 10 December 2026).
-# Install with:  pip install -r requirements.txt   (Python 3.9 to 3.12; 3.12 recommended)
+# Install with:  pip install -r requirements.txt   (Python 3.11 or 3.12; 3.12 recommended)
+# 26 Dec 2026: streamlit, pyarrow, pillow and pypdf upgraded for security fixes; the numeric libraries are unchanged.
 
 # Data and models (the numbers in reports/ depend on these)
 pandas==2.3.3
@@ -16,15 +17,19 @@ networkx==3.2.1
 joblib==1.5.3
 
 # Files and figures
-pyarrow==21.0.0
+pyarrow==26.0.1
 openpyxl==3.1.5
 matplotlib==3.9.4
 
 # Prototype app (Phase 9); its search box and tests were checked on this Streamlit version
-streamlit==1.50.0
+streamlit==1.69.0
+pillow==13.0.0
 altair==5.5.0
-# Resume import on My skills (Phase 10): reads text-based PDF files; 6.21.4 is the newest version for Python 3.9 to 3.12
-pypdf==6.21.4
+# Resume import on My skills (Phase 10): reads text-based PDF files
+pypdf==7.4.2
+
+# The database, used by the containers (compose.yaml)
+psycopg[binary]==3.3.11
 
 # Running the notebooks: ipykernel for VS Code, nbconvert to run them from a terminal
 ipykernel==6.31.0

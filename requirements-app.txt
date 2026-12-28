@@ -1,0 +1,14 @@
+# What the running app needs (the web container). Notebooks need the full requirements.txt.
+# Versions match requirements.txt, so the app gives the same numbers as the research.
+pandas==2.3.3
+numpy==2.0.2
+scipy==1.13.1
+scikit-learn==1.6.1
+xgboost==2.1.4
+joblib==1.5.3
+pyarrow==26.0.1
+streamlit==1.69.0
+pillow==13.0.0
+altair==5.5.0
+pypdf==7.4.2
+psycopg[binary]==3.3.11

@@ -7,15 +7,14 @@ Run from the project folder:
     .venv/bin/python tests/screenshots.py
 
 Needs Google Chrome; set CHROME=/path/to/chrome if it is not in the usual macOS place. The example students are
-opened with links such as /my_careers?example=data (see EXAMPLE_KEYS in src/app_helpers.py). Pictures 15 and 16 choose
+opened with links such as /my_careers?example=data (see EXAMPLE_KEYS in carevolve/services/). Pictures 15 and 16 choose
 'Upload resume' on My skills and upload the fictional sample resume tests/fixtures/resumes/data_student.pdf
 (tests/resume_fixtures.py) through the real upload box, as the browser's file picker does; reading a PDF needs pypdf, so
 run this with the project's .venv.
 
 A full-page picture is taken by making the window as tall as the page. Since 17 Dec 2026 the homepage pictures are
-window-sized instead (01 the welcome, 20 the sections below it): in a window as tall as the page the welcome stacks
-the film under the text, which is not how a student sees it at 1440 x 900; the film is paused at 5 s first (the frame
-of the approved design), so the pictures are the same each time. Picture 18 runs "What if I learn this skill?" for
+window-sized instead (01 the welcome, 20 the sections below it), so the homepage is shown as a student sees it.
+Picture 18 runs "What if I learn this skill?" for
 Data models, and picture 19 shows the dialog that asks before an example replaces a student's work (window size: the
 dialog stays in the window).
 """
@@ -90,11 +89,6 @@ def type_text(text):
     return ("type", text)
 
 
-def film_at(seconds):
-    """Wait until the homepage film plays, pause it with its own button and move it to `seconds` with its seek bar."""
-    return ("film", seconds)
-
-
 def tab(n):
     """JavaScript that opens the nth tab (counting from 0) of the first row of tabs."""
     return f"(() => {{ const t = document.querySelectorAll('[role=tab]')[{n}]; if (t) t.click(); return !!t; }})()"
@@ -113,13 +107,13 @@ TO_SECTIONS = ("(() => { const h = [...document.querySelectorAll('[data-testid=s
                "m.scrollTop += h.getBoundingClientRect().top - 110; return true; })()")
 NAV_HOME = "[...document.querySelectorAll('a[data-testid=stTopNavLink]')].find(a => a.innerText.trim() === 'Home')"
 WHAT_IF = "[...document.querySelectorAll('summary')].find(s => s.innerText.includes('What if I learn this skill?'))"
-WHAT_IF_BOX = "document.querySelector('.st-key-whatif_skill [data-baseweb=select]')"
+WHAT_IF_BOX = "document.querySelector('.st-key-whatif_skill input')"
 OPTION = "[...document.querySelectorAll('[role=option]')].find(o => o.innerText.trim() === 'Data models')"
 DIALOG = "!!document.querySelector('[role=dialog]') && document.querySelector('[role=dialog]').getBoundingClientRect().width > 0"
 
 # name, address, actions: one picture per screen and per case worth showing in the thesis
 SHOTS = [
-    ("01_home", "/", [film_at(5)]),                         # the welcome, at the window size it was designed for
+    ("01_home", "/", []),                         # the welcome, at the window size it was designed for
     ("02_my_skills_empty", "/my_skills", []),
     ("03_my_skills_example_student", "/my_skills?example=data", []),
     ("04_my_skills_filter_by_type_and_area", "/my_skills?example=data", [filter_studio("Technical", "Data & AI")]),
@@ -146,12 +140,11 @@ SHOTS = [
       click(button("Simulate impact"), "!!document.querySelector('table.cv-wi')", "Simulate impact")]),
     ("19_home_replace_profile_dialog", "/my_skill_gaps?example=data",                  # since 17 Dec 2026
      [click(button("Save to my plan"), "!!" + button("Saved to my plan"), "Save to my plan"),
-      click(NAV_HOME, "!!document.querySelector('.st-key-cv-hero')", "Home in the top bar"), film_at(5),
+      click(NAV_HOME, "!!document.querySelector('.st-key-cv-hero')", "Home in the top bar"),
       click(button("Try an example"), DIALOG, "Try an example")]),
-    ("20_home_how_it_works", "/", [film_at(5), TO_SECTIONS]),                         # below the welcome
+    ("20_home_how_it_works", "/", [TO_SECTIONS]),                         # below the welcome
 ]
-# Window-size pictures (1440 x 900): a dialog stays in the window, and the homepage's welcome changes its layout in a
-# window as tall as the page (the film goes under the text), so the homepage is shown as a student sees it.
+# Window-size pictures (1440 x 900): a dialog stays in the window, and the homepage is shown as a student sees it.
 WINDOW_ONLY = {"01_home", "19_home_replace_profile_dialog", "20_home_how_it_works"}
 
 # The whole page, with the note at its foot (since 14 Dec 2026 the bottom padding is small, and none on Home).
@@ -222,15 +215,6 @@ async def take(ws_url, base):
             await until(a[2], f"the result of {a[3]}")
         elif a[0] == "type":
             await cmd("Input.insertText", text=a[1])
-        elif a[0] == "film":
-            video = "document.querySelector('.cv-film-video')"
-            await until(f"(() => {{ const v = {video}; return !!v && !v.paused && v.readyState >= 2; }})()",
-                        "the film to play", 60)
-            await js("document.querySelector('.cv-film-toggle').click()")
-            await js(f"(() => {{ const s = document.querySelector('.cv-film-seek'); s.value = {a[1]}; "
-                     "['input', 'change'].forEach(t => s.dispatchEvent(new Event(t, {bubbles: true}))); })()")
-            await until(f"(() => {{ const v = {video}; return v.paused && !v.seeking && v.readyState >= 2 && "
-                        f"Math.abs(v.currentTime - {a[1]}) < 0.05; }})()", f"the film at {a[1]} s")
         elif a[0] == "press":
             await js(f"document.querySelector({json.dumps(a[1])}).click()")
             await card_says(a[2])

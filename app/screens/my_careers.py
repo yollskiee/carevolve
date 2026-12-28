@@ -21,8 +21,8 @@ import common
 import report
 import ui
 import whatif
-from src import app_helpers as ah
-from src import skill_names as sn
+from carevolve import services as ah
+from carevolve.domain import skill_names as sn
 
 a = common.load_assets()
 skills = common.skills()
@@ -75,8 +75,8 @@ whatif.render()
 recent_from, recent_to = a["recent"][:4], ah.month_text(a["period"][1])
 everything = ah.support_matrix(cards, skills, a, n=None)
 if everything:
-    st.html(ui.section("Compare one skill across your top 3", "How often each career's recent ads ask for it."))
-    with st.container(key="cv-compare"):
+    with st.expander("Compare your skills across the three careers", icon=":material/table_chart:"), \
+            st.container(key="cv-compare"):
         choices = [r["label"] for r in everything]
         if st.session_state.get("career_compare_skill") not in choices:
             st.session_state["career_compare_skill"] = choices[0]
@@ -89,6 +89,8 @@ if everything:
         with bars_col:
             st.html(ui.skill_across(cards, row, [ah.career_ads(c["role"], c["group"], a) for c in cards])
                     + f'<p class="cv-note">Job ads in Luxembourg, {ui.esc(recent_from)} to {ui.esc(recent_to)}.</p>')
+        st.caption("How often each career's recent ads ask for each of your skills.")
+        st.html(ui.support_table(cards, rows, recent_from, recent_to))
 
 # ---------------------------------------------------------------- one career in detail
 st.html(ui.section("Explore a career", "What its ads ask for, and its demand year by year."))
@@ -130,9 +132,6 @@ for c, tab in zip(cards, tabs):
                 # also here, because Streamlit's "?" beside the group name cannot be reached with the keyboard
                 st.markdown("- The Malaysian job group is a name to look up only: the demand on this page comes from "
                             "job ads in Luxembourg.")
-
-with st.expander("Compare all your skills across the three careers", icon=":material/table_chart:"):
-    st.html(ui.support_table(cards, rows, recent_from, recent_to))
 
 with st.expander("How to read this page", icon=":material/help:"):
     st.markdown(
